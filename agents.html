@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><script>window.MYDRA_CIFRATO=1</script><meta name="robots" content="noindex,nofollow"><script src="/static_shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex e Claude · Studio Contenuti</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:#e3e3e8;--acc:#053f3c;--ok:#1a7f37;--warn:#b45309;--bad:#c0262d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Plus Jakarta Sans",-apple-system,"Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0}header a{color:var(--acc);text-decoration:none}
+main{max-width:1180px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 10px}
+.mut{color:var(--mut);font-size:13px}
+.reel{display:flex;gap:12px}.reel img{width:84px;height:112px;object-fit:cover;border-radius:10px;background:#ddd;flex:none}
+.reel b{display:block;line-height:1.3}.script{max-height:46vh;overflow:auto;white-space:pre-wrap;font-size:13px;background:var(--bg);border-radius:10px;padding:10px;margin-top:12px}
+.agents{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.agents label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.agents label:has(input:checked){border-color:var(--acc);background:#e6f0ee}
+.agents small{color:var(--mut)}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:110px;resize:vertical;background:#fff}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;min-height:40px}
+button.b{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;font:inherit;min-height:44px}
+button.b.sec{background:#e8e8ed;color:var(--ink)}button.b:disabled{opacity:.5;cursor:default}
+.answer{white-space:pre-wrap;line-height:1.6}
+.status{display:flex;align-items:center;gap:10px;color:var(--mut)}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.err{color:var(--bad)}
+</style>
+<link rel="stylesheet" href="pagine.css?v=20261210sf8"><script src="pagine.js?v=20261210sf8" defer></script>
+</head>
+<body>
+<header><a href="/">← Studio</a><h1>Codex e Claude</h1></header>
+<main>
+  <div>
+    <div class="card" id="reelCard">
+      <h2>Reel di riferimento</h2>
+      <div id="reelBox" class="mut">Nessun reel scelto: la domanda parte senza video. Apri un reel nello Studio e premi "Chiedi a Codex o Claude" per usarlo come contesto.</div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Fai una domanda</h2>
+      <div class="agents" id="agents">
+        <label><input type="radio" name="agent" value="claude" checked> Claude <small id="st-claude"></small></label>
+        <label><input type="radio" name="agent" value="codex"> Codex <small id="st-codex"></small></label>
+      </div>
+      <div class="quick" id="quick">
+        <button type="button" data-q="Analizza questo reel: gancio dei primi 3 secondi, struttura, perche funziona e cosa lo rende virale.">Perché funziona</button>
+        <button type="button" data-q="Come lo rifaccio per @ilmydra? Dammi gancio, struttura scena per scena e cosa cambiare per renderlo mio.">Come lo rifaccio</button>
+        <button type="button" data-q="Scrivi lo script in italiano per rifarlo come @ilmydra, 30-45 secondi, frasi brevi da leggere al teleprompter.">Scrivi lo script</button>
+        <button type="button" data-q="Proponi 5 ganci alternativi per i primi 3 secondi, ognuno di massimo 12 parole.">5 ganci</button>
+      </div>
+      <textarea id="question" placeholder="Scrivi qui la tua domanda…"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
+        <button class="b" id="send">Chiedi</button>
+        <span class="mut" id="note">Claude risponde di solito in meno di un minuto, Codex può metterci di più.</span>
+      </div>
+      <p class="mut" style="margin:12px 0 0">Prima di rispondere Claude e Codex leggono le regole fisse di Michi. Tutte le regole, le correzioni e le SOP sono in <a href="/sop.html">Procedure, SOP e regole</a>.</p>
+    </div>
+    <div class="card" id="answerCard" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+        <h2 id="answerTitle" style="margin:0">Risposta</h2>
+        <button class="b sec" id="copy" hidden>Copia</button>
+      </div>
+      <div id="answer"></div>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+const sc = (new URLSearchParams(location.search).get("reel") || "").replace(/[^A-Za-z0-9_-]/g, "");
+let polling = null;
+
+async function getJSON(url, body) {
+  const r = await fetch(url, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.ok === false) throw Error(d.error || "Richiesta non riuscita");
+  return d;
+}
+
+async function loadReel() {
+  if (!sc) return;
+  try {
+    const d = await getJSON("/api/review/item?shortcode=" + encodeURIComponent(sc));
+    const it = d.item || {};
+    const righe = (it.parts || []).map(p => p.it || p.orig || "").filter(Boolean).join("\n");
+    $("reelBox").className = "";
+    $("reelBox").innerHTML = `<div class="reel"><img src="${esc(/^\/[\w\/.-]+$/.test(it.thumb || "") ? it.thumb : "/thumbs/" + encodeURIComponent(sc) + ".jpg")}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(it.title || sc)}</b><span class="mut">@${esc(it.creator || "")}</span><br><a href="https://www.instagram.com/reel/${encodeURIComponent(sc)}/" target="_blank" rel="noopener noreferrer">Apri su Instagram ↗</a></div></div><div class="script">${esc(righe || it.transcription || "Trascrizione non disponibile.")}</div>`;
+  } catch (e) {
+    $("reelBox").textContent = "Reel non trovato nello Studio: la domanda parte senza video.";
+  }
+}
+
+async function loadStatus() {
+  if (!local) return;
+  try {
+    const d = await getJSON("/api/agents/status");
+    for (const k of ["claude", "codex"]) {
+      const a = (d.agents || {})[k] || {};
+      $("st-" + k).textContent = a.authenticated ? "pronto" : a.installed ? "da collegare" : "non installato";
+    }
+  } catch (e) { /* lo stato e solo informativo */ }
+}
+
+function showAnswer(title, html, text) {
+  $("answerCard").hidden = false;
+  $("answerTitle").textContent = title;
+  $("answer").innerHTML = html;
+  $("copy").hidden = !text;
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copiato"; }
+    catch (e) { $("copy").textContent = "Seleziona e copia"; }
+    setTimeout(() => { $("copy").textContent = "Copia"; }, 1800);
+  };
+}
+
+async function ask() {
+  const question = $("question").value.trim();
+  if (!question) { $("question").focus(); return; }
+  const agent = document.querySelector("input[name=agent]:checked").value;
+  const nome = agent === "claude" ? "Claude" : "Codex";
+  $("send").disabled = true;
+  showAnswer(nome + " sta pensando…", `<div class="status"><span class="spin"></span>Leggo il reel e preparo la risposta…</div>`, "");
+  try {
+    const d = await getJSON("/api/agents/ask", {agent, question, shortcode: sc});
+    clearInterval(polling);
+    polling = setInterval(async () => {
+      try {
+        const j = (await getJSON("/api/agents/job?id=" + d.job.id)).job;
+        if (j.stato === "in corso") return;
+        clearInterval(polling); $("send").disabled = false;
+        if (j.stato === "fatto") showAnswer("Risposta di " + nome, `<div class="answer">${esc(j.risposta)}</div>`, j.risposta);
+        else showAnswer(nome + " non ha risposto", `<p class="err">${esc(j.errore || "Errore sconosciuto")}</p>`, "");
+      } catch (e) {
+        clearInterval(polling); $("send").disabled = false;
+        showAnswer("Risposta persa", `<p class="err">${esc(e.message)}</p>`, "");
+      }
+    }, 2000);
+  } catch (e) {
+    $("send").disabled = false;
+    showAnswer("Domanda non partita", `<p class="err">${esc(e.message)}</p>`, "");
+  }
+}
+
+$("quick").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  $("question").value = b.dataset.q; $("question").focus();
+});
+$("send").onclick = ask;
+$("question").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+if (!local) {
+  $("send").disabled = true;
+  $("note").textContent = "Dal link condiviso puoi leggere il reel; le domande a Codex e Claude si fanno dal computer di Michi.";
+}
+loadReel(); loadStatus();
+</script>
+</body>
+</html>

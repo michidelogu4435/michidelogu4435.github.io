@@ -1,0 +1,102 @@
+/* Studio Contenuti - ritocco design 05/12/2026 (caricato per ultimo: vince sugli stili vecchi) */
+
+/* ---------- Griglia video: piu reel per schermata, copertine 4:5 come la griglia di Instagram ---------- */
+#videosGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  gap: 16px !important;
+}
+#videosGrid .video-card-premium { contain-intrinsic-size: auto 420px; border-radius: 14px !important; }
+#videosGrid .card-media-wrapper { aspect-ratio: 4 / 5 !important; }
+#videosGrid .card-cover-img { object-fit: cover !important; }
+
+/* copertina mancante: niente riquadro bianco vuoto */
+#videosGrid .card-cover-fallback {
+  background: linear-gradient(160deg, #0f3d33 0%, #14532d 55%, #1f2937 100%) !important;
+  color: #ecfdf5 !important;
+  padding: 18px !important;
+  text-align: center;
+}
+#videosGrid .card-cover-fallback * { color: #ecfdf5 !important; }
+
+/* ---------- Barra filtri: un solo pannello ordinato ---------- */
+.content-body { padding-top: 16px !important; }
+#panelClassify .jg-filter-bar { margin-top: 0 !important; }
+#transcriptSections {
+  display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px !important;
+  padding: 10px 14px !important; margin: 0 0 10px !important;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+}
+#library-results { padding: 2px 4px 10px !important; color: #475569; font-size: 13px; }
+details.metric-filters { border-radius: 14px !important; }
+
+/* link "Tendenze e catalogo" uguale alle altre voci del menu */
+.app-sidebar-left a.nav-item-btn { text-decoration: none !important; }
+
+/* ---------- Tocco (iPad, telefono): bersagli da 44 px e spazio tra i pulsanti ---------- */
+@media (pointer: coarse) {
+  .jg-filter-pills-wrap button, #transcriptSections button, .video-card-premium button,
+  .nav-item-btn, .btn-mini, #sortSelect, #jgSortSelect { min-height: 44px !important; }
+  .video-card-premium button { padding-left: 14px !important; padding-right: 14px !important; }
+  .jg-filter-pills-wrap, #transcriptSections { gap: 8px !important; }
+}
+
+/* ---------- iPad e finestre strette (768-1180 px): menu a scomparsa come sul telefono ---------- */
+@media (min-width: 768px) and (max-width: 1180px) {
+  .app-layout { display: block !important; }
+  .app-sidebar-left {
+    position: fixed !important; top: 0; left: 0; bottom: 0;
+    width: 300px !important; max-width: 84vw; height: 100vh !important; z-index: 2000 !important;
+    transform: translateX(-105%); visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
+    margin: 0 !important; background: #fff !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .18); border-right: 1px solid #e5e7eb !important;
+  }
+  body.ap-sb-open .app-sidebar-left { transform: none; visibility: visible; transition: transform .25s ease; }
+  .app-layout.sidebar-closed .app-sidebar-left { width: 300px !important; border-right: 1px solid #e5e7eb !important; }
+  .ap-sb-scrim {
+    display: block !important; position: fixed; inset: 0; background: rgba(15, 23, 42, .35);
+    z-index: 1999; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  body.ap-sb-open .ap-sb-scrim { opacity: 1; pointer-events: auto; }
+  .ap-burger {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid #e5e7eb; border-radius: 12px;
+    background: #fff; color: #0f172a; cursor: pointer; margin-right: 10px;
+  }
+  .btn-toggle-sidebar { display: none !important; }
+  .app-main { width: 100% !important; max-width: 100vw !important; margin-left: 0 !important; min-width: 0 !important; }
+  /* filtri su una riga che scorre, invece di andare a capo in modo disordinato */
+  .jg-filter-pills-wrap, #transcriptSections {
+    flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .jg-filter-pills-wrap::-webkit-scrollbar, #transcriptSections::-webkit-scrollbar { display: none; }
+  .jg-filter-pills-wrap > *, #transcriptSections > * { flex: 0 0 auto !important; white-space: nowrap; }
+  #videosGrid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; gap: 14px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar-left, .ap-sb-scrim { transition: none !important; }
+}
+
+/* ---------- Scheda del reel: video verticale grande, fisso a sinistra mentre si legge il testo ---------- */
+#modalPopup .modal-content-split .modal-left {
+  position: sticky !important; top: 0; align-self: start !important;
+}
+/* selettori piu forti di modal_layout.css (#modalPopup.modal-overlay #modalPlayerSlot) */
+#modalPopup.modal-overlay .modal-left #modalPlayerSlot {
+  display: block !important; aspect-ratio: 9 / 16 !important;
+  height: min(640px, calc(100dvh - 300px)) !important; max-height: none !important; min-height: 0 !important;
+  width: auto !important; max-width: 100% !important;
+  margin: 0 auto 12px !important; background: #000 !important; border-radius: 16px !important; overflow: hidden !important;
+}
+#modalPopup.modal-overlay .modal-left #modalPlayerSlot video {
+  width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important;
+}
+@media (max-width: 900px) {
+  #modalPopup .modal-content-split .modal-left { position: static !important; }
+  #modalPopup.modal-overlay .modal-left #modalPlayerSlot { height: min(560px, 62dvh) !important; }
+}
+
+/* montaggio automatico del vecchio server non ricostruito (/api/auto-reference risponde 501): niente pulsante rotto */
+#auto-reference-launch { display: none !important; }

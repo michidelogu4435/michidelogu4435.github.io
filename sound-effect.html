@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><script>window.MYDRA_CIFRATO=1</script><meta name="robots" content="noindex,nofollow"><script src="/static_shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound effect · Studio Contenuti</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#053f3c;--mint:#ddefea}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Plus Jakarta Sans",-apple-system,"Segoe UI",Inter,sans-serif;background:#f4f5f7;color:var(--ink);padding-bottom:90px}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+a{color:var(--acc)}header a{text-decoration:none;font-weight:600}
+.sp{flex:1}.mut{color:var(--mut);font-size:13px}
+button,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:#f1f5f9}
+.wrap{max-width:1180px;margin:0 auto;padding:20px}
+.tabs{display:inline-flex;background:#e9ecef;border-radius:11px;padding:3px;gap:2px;margin-bottom:14px}
+.tabs button{border:0;background:none;border-radius:9px;font-weight:600;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+.cats{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;position:sticky;top:12px}
+.cats button{display:flex;width:100%;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:8px;font-size:14px;text-align:left}
+.cats button span{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.cats button.on{background:var(--mint);color:var(--acc);font-weight:700}
+.cats button.on span{color:var(--acc)}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+input[type=search]{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;flex:1 1 280px}
+.list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.h{padding:10px 14px;background:#f8fafc;border-top:1px solid var(--line);font-weight:700;font-size:13px;color:#334155;display:flex;justify-content:space-between}
+.h:first-child{border-top:0}
+.r{display:grid;grid-template-columns:44px minmax(0,1fr) 64px 230px;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.r.playing{background:#ecfeff}
+.play{width:36px;height:36px;border-radius:50%;justify-content:center;padding:0;font-size:13px}
+.t{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px;justify-content:flex-end}.acts button,.acts a{padding:5px 9px;font-size:13px}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.player{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 24px;display:flex;gap:14px;align-items:center;box-shadow:0 -4px 18px rgba(15,23,42,.06);z-index:60}
+.player audio{flex:1;height:36px}.player b{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.cats{position:static;display:flex;flex-wrap:wrap}.cats button{width:auto}.r{grid-template-columns:44px minmax(0,1fr)}.r .d{display:none}.acts{grid-column:2/-1;justify-content:flex-start}}
+</style>
+<link rel="stylesheet" href="pagine.css?v=20261210sf8"><script src="pagine.js?v=20261210sfx" defer></script>
+</head>
+<body>
+<header>
+  <a href="/">← Studio</a><h1>Sound effect</h1><span class="mut" id="count"></span>
+  <span class="sp"></span>
+  <button id="open" title="Apre la cartella della libreria nel Finder: puoi trascinare i file su CapCut o aggiungerne di tuoi">📂 Apri cartella</button>
+  <a class="btn" href="/canzoni.html">Canzoni e musica →</a>
+</header>
+<div class="wrap">
+  <div class="tabs"><button id="tLib" class="on">Libreria per categoria</button><button id="tRef">Dalle reference</button></div>
+  <div class="grid">
+    <nav class="cats" id="cats"></nav>
+    <div>
+      <div class="top"><input type="search" id="q" placeholder="Cerca: whoosh, boom, cassa, applausi, glitch…"><span class="mut" id="info"></span></div>
+      <div class="list" id="list"><div class="empty">Carico i sound effect…</div></div>
+    </div>
+  </div>
+</div>
+<div class="player"><b id="now">Nessun suono in ascolto</b><audio id="audio" controls preload="none"></audio></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const api = async (u, body) => { const r = await fetch(u, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {cache: "no-store"}); const d = await r.json(); if (!r.ok || d.ok === false) throw new Error(d.error || "Errore"); return d; };
+const url = u => u.split("/").map((p, i) => i < 2 ? p : encodeURIComponent(p)).join("/");
+let vista = location.hash === "#reference" ? "ref" : "lib", cat = "", suona = null, dati = {lib: null, ref: null};
+
+async function carica() {
+  if (!dati.lib) { const d = await api("/api/sfx/libreria"); dati.lib = {voci: d.sfx, cat: d.categorie, cartella: d.cartella}; }
+  if (!dati.ref) {
+    const d = await api("/api/sfx");
+    dati.ref = {voci: d.sfx.map(e => ({id: e.id, categoria: e.tipo || "Effetto", nome: `${e.tipo} · reel ${e.reel}`, durata: e.durata_s,
+      descrizione: `Dal reel ${e.reel} a ${e.nota ? e.nota.replace(/^.*a /, "") : ""}`, fonte: "Preso dal reel", link: `https://www.instagram.com/reel/${e.reel}/`,
+      percorso: e.percorso, url: e.url})), cat: Object.entries(d.tipi || {})};
+  }
+  $("tLib").textContent = `Libreria per categoria · ${dati.lib.voci.length}`;
+  $("tRef").textContent = `Dalle reference · ${dati.ref.voci.length}`;
+  disegna();
+}
+function disegna() {
+  const D = dati[vista]; if (!D) return;
+  $("tLib").classList.toggle("on", vista === "lib"); $("tRef").classList.toggle("on", vista === "ref");
+  $("cats").innerHTML = `<button data-c="" class="${cat ? "" : "on"}">Tutte<span>${D.voci.length}</span></button>` +
+    D.cat.map(([c, n]) => `<button data-c="${esc(c)}" class="${cat === c ? "on" : ""}">${esc(c)}<span>${n}</span></button>`).join("");
+  const parole = norm($("q").value).split(/\s+/).filter(Boolean);
+  const vis = D.voci.filter(e => (!cat || e.categoria === cat) && parole.every(p => norm(`${e.categoria} ${e.nome} ${e.descrizione}`).includes(p)));
+  $("count").textContent = `${dati.lib ? dati.lib.voci.length : 0} in libreria · ${dati.ref ? dati.ref.voci.length : 0} dalle reference`;
+  $("info").textContent = `${vis.length} suoni`;
+  if (!vis.length) { $("list").innerHTML = `<div class="empty">Nessun suono trovato.</div>`; return; }
+  let html = "", ultima = null;
+  const max = 600;
+  for (const e of vis.slice(0, max)) {
+    if (!cat && e.categoria !== ultima) { ultima = e.categoria; html += `<div class="h">${esc(e.categoria)}<span class="mut">${vis.filter(x => x.categoria === ultima).length}</span></div>`; }
+    html += `<div class="r ${suona === e.id ? "playing" : ""}">
+      <button class="play" data-p="${esc(e.id)}" title="Ascolta">${suona === e.id ? "❚❚" : "▶"}</button>
+      <div style="min-width:0"><div class="t">${esc(e.nome)}</div><div class="a" title="${esc(e.fonte)}">${esc(e.descrizione || "")}${e.descrizione ? " · " : ""}${esc(e.fonte)}</div></div>
+      <span class="mut d">${e.durata ? Number(e.durata).toFixed(1) + " s" : ""}</span>
+      <div class="acts">${e.link ? `<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener" title="Pagina di origine">Origine</a>` : ""}
+        <a class="btn" href="${esc(url(e.url))}" download title="Scarica il file">Scarica</a>
+        <button data-c="${esc(e.id)}" title="Copia il percorso del file, da incollare in CapCut o nel montaggio">Copia percorso</button></div></div>`;
+  }
+  if (vis.length > max) html += `<div class="empty">Altri ${vis.length - max}: scegli una categoria o cerca.</div>`;
+  $("list").innerHTML = html;
+}
+$("cats").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; cat = b.dataset.c; disegna(); scrollTo({top: 0, behavior: "smooth"}); };
+$("q").oninput = () => disegna();
+$("tLib").onclick = () => { vista = "lib"; cat = ""; history.replaceState(null, "", "#libreria"); disegna(); };
+$("tRef").onclick = () => { vista = "ref"; cat = ""; history.replaceState(null, "", "#reference"); disegna(); };
+$("list").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const e = dati[vista].voci.find(x => x.id === (b.dataset.p || b.dataset.c)); if (!e) return;
+  if (b.dataset.p) {
+    const a = $("audio");
+    if (suona === e.id && !a.paused) { a.pause(); suona = null; disegna(); return; }
+    a.src = url(e.url); a.play().catch(() => {}); suona = e.id; $("now").textContent = `${e.categoria} · ${e.nome}`; disegna();
+  } else {
+    await navigator.clipboard.writeText(e.percorso).catch(() => {});
+    b.textContent = "Copiato ✓"; setTimeout(() => { b.textContent = "Copia percorso"; }, 1500);
+  }
+});
+$("audio").addEventListener("ended", () => { suona = null; disegna(); });
+$("open").onclick = () => api("/api/sfx/libreria/apri", {categoria: vista === "lib" ? cat : ""}).catch(err => alert(err.message));
+carica().catch(err => { $("list").innerHTML = `<div class="empty">${esc(err.message)}</div>`; });
+</script>
+</body>
+</html>

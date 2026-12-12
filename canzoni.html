@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><script>window.MYDRA_CIFRATO=1</script><meta name="robots" content="noindex,nofollow"><script src="/static_shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canzoni · Studio Contenuti</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#053f3c;--mint:#ddefea;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Plus Jakarta Sans",-apple-system,"Segoe UI",Inter,sans-serif;background:#f4f5f7;color:var(--ink);padding-bottom:90px}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+a{color:var(--acc)}header a{text-decoration:none;font-weight:600}
+.sp{flex:1}
+.mut{color:var(--mut);font-size:13px}
+button,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:#f1f5f9}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.pri:hover{background:#0a5a55}
+button:disabled{opacity:.55;cursor:default}
+.wrap{max-width:1180px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=search]{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;min-width:0}
+#add{flex:1 1 420px}
+#q{flex:1 1 260px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.cands{margin-top:12px;display:grid;gap:6px}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.cand{grid-template-columns:96px minmax(0,1fr) auto auto auto}
+.pf{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-align:center;white-space:nowrap}
+.pf-YouTube{background:#fee2e2;color:#991b1b}.pf-SoundCloud{background:#ffedd5;color:#9a3412}.pf-Tendenze{background:#dcfce7;color:#166534}.pf-Catalogo{background:#f1f5f9;color:#334155}
+.sfxrow{display:grid;grid-template-columns:44px minmax(0,1fr) 140px 64px 210px;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.sfxrow:first-child{border-top:0}
+#sfxCode{flex:1 1 320px}
+.jobs{margin-top:10px;display:grid;gap:6px}
+.job{font-size:14px;padding:8px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line)}
+.job.ok{background:var(--mint);border-color:#b7dcd2}
+.job.err{background:#fff7ed;border-color:#fed7aa;color:var(--warn)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{border-radius:999px;padding:5px 11px;font-size:13px}
+.chip.on{background:var(--mint);border-color:#b7dcd2;color:var(--acc);font-weight:700}
+.list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.song{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 64px 92px 210px;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line)}
+.song:first-child{border-top:0}
+.song.new{background:#f0fdf9}
+.song.playing{background:#ecfeff}
+.play{width:36px;height:36px;border-radius:50%;justify-content:center;padding:0;font-size:13px}
+.t{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.tag.ref{background:#fef3c7;color:#92400e}.tag.mia{background:var(--mint);color:var(--acc)}.tag.lib{background:#e0f2fe;color:#075985}
+select.et{font:inherit;font-size:12px !important;font-weight:650;padding:3px 10px !important;height:auto !important;min-height:0 !important;width:auto !important;border-radius:999px !important;border:1px solid transparent !important;box-shadow:none !important;background-image:none !important;cursor:pointer;max-width:150px;margin-bottom:4px;appearance:none;-webkit-appearance:none}
+select.et:hover{border-color:currentColor !important}
+.cell-et{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.et-Motivazione{background:#dcfce7 !important;color:#166534}.et-Epica{background:#ede9fe !important;color:#5b21b6}.et-Emozionale{background:#e0e7ff !important;color:#3730a3}
+.et-Carica{background:#fee2e2 !important;color:#991b1b}.et-Suspense{background:#e2e8f0 !important;color:#1e293b}.et-Tranquilla{background:#e0f2fe !important;color:#075985}.et-Allegra{background:#fef9c3 !important;color:#854d0e}
+.chips.ets{margin-top:6px}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.acts button{padding:5px 9px;font-size:13px}
+.reels a{font-size:12px;margin-right:6px}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.player{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 24px;display:flex;gap:14px;align-items:center;box-shadow:0 -4px 18px rgba(15,23,42,.06)}
+.player audio{flex:1;height:36px}
+.player b{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tip{font-size:13px;color:var(--mut);margin-top:10px}
+.tip code{background:#f1f5f9;padding:1px 5px;border-radius:4px}
+@media(max-width:900px){.song{grid-template-columns:44px minmax(0,1fr) 120px;}.song .d,.song .s{display:none}.acts{grid-column:2/-1;justify-content:flex-start}}
+</style>
+<link rel="stylesheet" href="pagine.css?v=20261210sf8"><script src="pagine.js?v=20261210sfx" defer></script>
+</head>
+<body>
+<header>
+  <a href="/">← Studio</a><h1>Canzoni</h1><span class="mut" id="count"></span>
+  <span class="sp"></span>
+  <button id="open" title="Apre la cartella CANZONI (Esplora file su Windows, Finder su Mac)">📂 Apri cartella</button>
+  <button id="sync" title="Ricontrolla tutte le cartelle della libreria e i file messi a mano">↻ Aggiorna</button>
+  <a class="btn" href="/tendenze.html" title="Tutte le canzoni conosciute, anche senza file: tendenze TikTok e Spotify, canzoni dei reel">Tendenze e catalogo completo →</a>
+</header>
+<div class="wrap">
+  <section class="card">
+    <h2>Aggiungi una canzone</h2>
+    <div class="mut">Scrivi titolo e artista, oppure incolla un link YouTube o il link di un reel Instagram: la canzone viene scaricata e messa nella cartella, pronta per i montaggi.</div>
+    <form class="row" id="addForm" style="margin-top:10px">
+      <input type="text" id="add" placeholder="Es. JMSN Love Me · https://youtu.be/... · https://www.instagram.com/reel/..." autocomplete="off">
+      <button class="pri" id="addBtn" type="submit">Cerca</button>
+      <label class="chk"><input type="checkbox" id="estrai"> Dal reel: salva anche la sua musica senza la voce (1-2 min)</label>
+    </form>
+    <div class="cands" id="cands"></div>
+    <div class="jobs" id="jobs"></div>
+    <div class="tip">Con Claude o Codex basta chiedere: <code>prendi la canzone del reel DZce2yOxTAG</code>, <code>scarica Love Me di JMSN</code>, <code>metti Cornfield Chase su questo video</code>. Usano questa stessa cartella.</div>
+  </section>
+
+  <div class="row">
+    <input type="search" id="q" placeholder="Cerca per titolo, artista, mood, reel…">
+    <span class="mut" id="folder"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="chips ets" id="etChips"></div>
+  <div class="list" id="list"><div class="empty">Carico le canzoni…</div></div>
+
+  <section class="card" id="sfx" style="margin-top:22px;scroll-margin-top:90px">
+    <h2>Sound effect dalle reference</h2>
+    <div class="mut">Dal reel tolgo la voce e prendo i suoni aggiunti nel montaggio (whoosh, colpi, pop, riser), ognuno come file a sé. Sono <b>possibili</b> effetti: ascoltali e togli quelli che sono solo musica.</div>
+    <form class="row" id="sfxForm" style="margin-top:12px">
+      <input type="text" id="sfxCode" placeholder="Link o codice del reel, es. DZce2yOxTAG" autocomplete="off">
+      <button class="pri" type="submit">Prendi i sound effect</button>
+      <button type="button" id="sfxTutte" title="Tutti i reel in Da registrare e quelli da cui viene una canzone, uno alla volta (circa 20 secondi l'uno)">Da tutte le reference</button>
+    </form>
+    <div class="jobs" id="sfxJobs"></div>
+    <div class="chips" id="sfxChips"></div>
+    <div class="list" id="sfxList"><div class="empty">Carico i sound effect…</div></div>
+  </section>
+</div>
+<div class="player"><b id="now">Nessuna canzone in ascolto</b><audio id="audio" controls preload="none"></audio></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mmss = s => (typeof s === "number" && isFinite(s)) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "";
+const ETICHETTE = {"Canzone di una reference": "Dalle reference", "Scelte da Michi": "Scelte da Michi", "Cercata": "Cercate",
+  "Musica di un reel": "Musica dei reel", "150 Viral Songs": "150 Viral", "Libera (CC0/CC BY)": "Libere", "Dal web": "Dal web",
+  "Mandata su WhatsApp": "WhatsApp", "Aggiunta a mano": "Aggiunte a mano"};
+const ORDINE = ["Scelte da Michi", "Canzone di una reference", "Cercata", "Musica di un reel", "Aggiunta a mano", "150 Viral Songs", "Libera (CC0/CC BY)", "Dal web", "Mandata su WhatsApp"];
+let tutte = [], fonte = "", etich = "", ETS = [], nuove = new Set(), suona = null, conferma = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  const d = await r.json().catch(() => ({ok: false, error: "Risposta non valida"}));
+  if (!r.ok || d.ok === false) throw new Error(d.error || d.errore || "Operazione non riuscita");
+  return d;
+}
+
+async function carica() {
+  const d = await api("/api/canzoni");
+  tutte = d.canzoni;
+  $("count").textContent = `${d.totale} canzoni pronte`;
+  $("folder").textContent = d.cartella;
+  const fonti = Object.entries(d.fonti).filter(([, n]) => n).sort((a, b) => (ORDINE.indexOf(a[0]) + 99) % 99 - (ORDINE.indexOf(b[0]) + 99) % 99);
+  $("chips").innerHTML = `<button class="chip ${fonte ? "" : "on"}" data-f="">Tutte · ${d.totale}</button>` +
+    fonti.map(([f, n]) => `<button class="chip ${fonte === f ? "on" : ""}" data-f="${esc(f)}">${esc(ETICHETTE[f] || f)} · ${n}</button>`).join("");
+  document.querySelectorAll("#chips .chip").forEach(b => b.onclick = () => { fonte = b.dataset.f; carica(); });
+  ETS = d.etichette || [];
+  etichetteChips();
+  disegna();
+}
+
+function etichetteChips() {
+  const n = e => tutte.filter(x => (!fonte || x.fonte === fonte) && (!e || x.etichetta === e)).length;
+  $("etChips").innerHTML = `<button class="chip ${etich ? "" : "on"}" data-e="">Ogni etichetta</button>` +
+    ETS.map(e => `<button class="chip et-${esc(e)} ${etich === e ? "on" : ""}" data-e="${esc(e)}">${esc(e)} · ${n(e)}</button>`).join("");
+  document.querySelectorAll("#etChips .chip").forEach(b => b.onclick = () => { etich = b.dataset.e; etichetteChips(); disegna(); });
+}
+
+function classeFonte(f) {
+  return f === "Canzone di una reference" || f === "Musica di un reel" ? "ref" : f === "Scelte da Michi" ? "mia" : f.startsWith("Libera") ? "lib" : "";
+}
+
+function disegna() {
+  const parole = $("q").value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").split(/\s+/).filter(Boolean);
+  const vis = tutte.filter(e => (!fonte || e.fonte === fonte) && (!etich || e.etichetta === etich) && parole.every(p =>
+    [e.titolo, e.artista, e.fonte, e.etichetta || "", (e.tag || []).join(" "), (e.reel || []).join(" "), e.file].join(" ").toLowerCase()
+      .normalize("NFKD").replace(/[̀-ͯ]/g, "").includes(p)));
+  if (!vis.length) { $("list").innerHTML = `<div class="empty">Nessuna canzone. Aggiungila dal riquadro qui sopra.</div>`; return; }
+  $("list").innerHTML = vis.map(e => {
+    const reel = (e.reel || []).filter(c => c.length < 20);
+    const parte = e.inizio_s != null ? `parte da ${mmss(e.inizio_s)}` : "";
+    return `<div class="song ${nuove.has(e.id) ? "new" : ""} ${suona === e.id ? "playing" : ""}" data-id="${esc(e.id)}">
+      <button class="play" data-play="${esc(e.id)}" title="Ascolta">${suona === e.id ? "❚❚" : "▶"}</button>
+      <div style="min-width:0"><div class="t" title="${esc(e.titolo)}">${esc(e.titolo)}</div>
+        <div class="a">${esc(e.artista || "")}${e.nota ? " · " + esc(e.nota) : ""}${reel.length ? ` · <span class="reels">usata in ${reel.length} reel: ${reel.slice(0, 3).map(c => `<a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">${esc(c)}</a>`).join("")}</span>` : ""}</div></div>
+      <span class="cell-et"><select class="et et-${esc(e.etichetta || "")}" data-et="${esc(e.id)}" title="${e.etichettaScelta ? "Etichetta scelta da te" : "Etichetta automatica: cliccala per cambiarla"}">
+        ${ETS.map(x => `<option value="${esc(x)}" ${x === e.etichetta ? "selected" : ""}>${esc(x)}</option>`).join("")}
+        ${e.etichettaScelta ? `<option value="">↺ Automatica</option>` : ""}</select><span class="tag ${classeFonte(e.fonte)}" title="${esc(e.licenza || "")}">${esc(ETICHETTE[e.fonte] || e.fonte)}</span></span>
+      <span class="mut d">${mmss(e.durata_s)}</span>
+      <span class="mut s">${parte}</span>
+      <div class="acts"><button data-copy="${esc(e.id)}" title="Copia il percorso del file">Copia percorso</button>
+        <button data-del="${esc(e.id)}" title="Toglie la canzone dalla cartella (finisce in _rimosse)">${conferma === e.id ? "Sicuro?" : "Togli"}</button></div>
+    </div>`;
+  }).join("");
+}
+
+$("list").addEventListener("click", async ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const e = tutte.find(x => x.id === (b.dataset.play || b.dataset.copy || b.dataset.del));
+  if (!e) return;
+  if (b.dataset.play) {
+    const a = $("audio");
+    if (suona === e.id && !a.paused) { a.pause(); suona = null; disegna(); return; }
+    a.src = e.url.split("/").map((p, i) => i < 3 ? p : encodeURIComponent(p)).join("/");
+    if (e.inizio_s) a.currentTime = 0;
+    a.play().catch(() => {});
+    suona = e.id;
+    $("now").textContent = `${e.titolo}${e.artista ? " · " + e.artista : ""}`;
+    disegna();
+  } else if (b.dataset.copy) {
+    await navigator.clipboard.writeText(e.percorso).catch(() => {});
+    b.textContent = "Copiato ✓";
+    setTimeout(() => { b.textContent = "Copia percorso"; }, 1500);
+  } else if (b.dataset.del) {
+    if (conferma !== e.id) { conferma = e.id; disegna(); setTimeout(() => { if (conferma === e.id) { conferma = null; disegna(); } }, 4000); return; }
+    conferma = null;
+    try { await api("/api/canzoni/rimuovi", {id: e.id}); await carica(); } catch (err) { alertJob(err.message, "err"); }
+  }
+});
+$("list").addEventListener("change", async ev => {
+  const s = ev.target.closest("select[data-et]");
+  if (!s) return;
+  try {
+    await api("/api/canzoni/etichetta", {id: s.dataset.et, etichetta: s.value});
+    await carica();
+  } catch (err) { alertJob(err.message, "err"); }
+});
+$("audio").addEventListener("ended", () => { suona = null; disegna(); });
+$("audio").addEventListener("pause", () => { if ($("audio").ended) return; });
+$("q").addEventListener("input", disegna);
+
+function alertJob(text, cls) {
+  const div = document.createElement("div");
+  div.className = "job " + (cls || "");
+  div.textContent = text;
+  $("jobs").prepend(div);
+  return div;
+}
+
+async function avvia(body, etichetta) {
+  const riga = alertJob(`⏳ ${etichetta}: in corso…`);
+  try {
+    const {job} = await api("/api/canzoni/aggiungi", body);
+    for (;;) {
+      await new Promise(r => setTimeout(r, 2000));
+      const st = (await api("/api/canzoni/job?id=" + encodeURIComponent(job.id))).job;
+      if (st.stato === "in corso") continue;
+      if (st.stato === "errore") throw new Error(st.errore);
+      const r = st.risultato || {};
+      const fatte = [r.canzone, r.musicaDelReel, r.file ? r : null].filter(x => x && x.file);
+      fatte.forEach(x => x.id && nuove.add(x.id));
+      riga.className = "job ok";
+      riga.textContent = fatte.length
+        ? "✓ " + fatte.map(x => `${x.titolo}${x.artista ? " · " + x.artista : ""}${x.giaPresente ? " (c'era già)" : ""}`).join(" + ")
+        : `✓ ${etichetta}: ${r.nota || (r.musicaDelReel && r.musicaDelReel.nota) || "fatto"}`;
+      await carica();
+      return;
+    }
+  } catch (err) {
+    riga.className = "job err";
+    riga.textContent = `✗ ${etichetta}: ${err.message}`;
+  }
+}
+
+$("addForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const testo = $("add").value.trim();
+  if (!testo) return;
+  $("cands").innerHTML = "";
+  if (/^https?:\/\//i.test(testo)) {
+    $("add").value = "";
+    return avvia({testo, estrai: $("estrai").checked}, /instagram\.com/i.test(testo) ? "Canzone del reel" : "Download");
+  }
+  $("addBtn").disabled = true;
+  $("cands").innerHTML = `<div class="mut">Cerco “${esc(testo)}” su YouTube, SoundCloud e nelle tendenze…</div>`;
+  try {
+    const d = await api("/api/canzoni/online?piattaforme=tutte&q=" + encodeURIComponent(testo));
+    $("cands").innerHTML = d.candidati.length ? d.candidati.map((c, i) => `<div class="cand"><span class="pf pf-${esc(c.piattaforma)}">${esc(c.piattaforma)}</span>
+        <div style="min-width:0"><div class="t">${esc(c.titolo)}</div><div class="a">${esc(c.canale || "")}${c.dettaglio ? " · " + esc(c.dettaglio) : ""}</div></div>
+        <span class="mut">${mmss(c.durata_s)}</span>
+        ${c.url ? `<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">Ascolta ↗</a>` : "<span></span>"}
+        ${c.url ? `<button class="${i ? "" : "pri"}" data-url="${esc(c.url)}" data-t="${esc(c.titolo)}">Aggiungi</button>`
+                : `<button class="pri" data-tit="${esc(c.titolo)}" data-art="${esc(c.artista || "")}" title="La cerco e la scarico intera">Scarica</button>`}</div>`).join("")
+      : `<div class="mut">Nessun risultato.</div>`;
+    $("cands").querySelectorAll("button[data-tit]").forEach(b => b.onclick = () => {
+      $("cands").innerHTML = "";
+      $("add").value = "";
+      avvia({titolo: b.dataset.tit, artista: b.dataset.art}, b.dataset.tit);
+    });
+    $("cands").querySelectorAll("button[data-url]").forEach(b => b.onclick = () => {
+      $("cands").innerHTML = "";
+      $("add").value = "";
+      avvia({testo: b.dataset.url}, b.dataset.t);
+    });
+  } catch (err) {
+    $("cands").innerHTML = `<div class="job err">${esc(err.message)}</div>`;
+  } finally {
+    $("addBtn").disabled = false;
+  }
+});
+
+$("sync").onclick = async () => {
+  $("sync").disabled = true;
+  try { const r = await api("/api/canzoni/sincronizza", {}); alertJob(`✓ Cartella aggiornata: ${r.canzoni} canzoni, ${r.nuove} nuove.`, "ok"); await carica(); }
+  catch (err) { alertJob(err.message, "err"); }
+  finally { $("sync").disabled = false; }
+};
+$("open").onclick = () => api("/api/canzoni/apri-cartella", {}).catch(err => alertJob(err.message, "err"));
+
+// ---------- sound effect ----------
+let effetti = [], tipoSfx = "", confSfx = null;
+async function caricaSfx() {
+  const d = await api("/api/sfx");
+  effetti = d.sfx;
+  const tipi = Object.entries(d.tipi || {});
+  $("sfxChips").innerHTML = effetti.length ? `<button class="chip ${tipoSfx ? "" : "on"}" data-t="">Tutti · ${d.totale}</button>` +
+    tipi.map(([t, n]) => `<button class="chip ${tipoSfx === t ? "on" : ""}" data-t="${esc(t)}">${esc(t)} · ${n}</button>`).join("") : "";
+  $("sfxChips").querySelectorAll(".chip").forEach(b => b.onclick = () => { tipoSfx = b.dataset.t; caricaSfx(); });
+  disegnaSfx();
+}
+function disegnaSfx() {
+  const vis = effetti.filter(e => !tipoSfx || e.tipo === tipoSfx);
+  if (!vis.length) { $("sfxList").innerHTML = `<div class="empty">Ancora nessun sound effect. Incolla un reel qui sopra.</div>`; return; }
+  $("sfxList").innerHTML = vis.map(e => `<div class="sfxrow ${suona === e.id ? "playing" : ""}">
+      <button class="play" data-sp="${esc(e.id)}" title="Ascolta">${suona === e.id ? "❚❚" : "▶"}</button>
+      <div style="min-width:0"><div class="t">${esc(e.tipo)}</div><div class="a">${esc(e.nota || "")} · <a href="https://www.instagram.com/reel/${esc(e.reel)}/" target="_blank" rel="noopener">apri il reel</a></div></div>
+      <span class="mut">${esc(e.reel)}</span>
+      <span class="mut">${(e.durata_s || 0).toFixed(1)} s</span>
+      <div class="acts"><button data-sc="${esc(e.id)}" title="Copia il percorso del file">Copia percorso</button>
+        <button data-sd="${esc(e.id)}" title="Cancella questo effetto">${confSfx === e.id ? "Sicuro?" : "Togli"}</button></div></div>`).join("");
+}
+$("sfxList").addEventListener("click", async ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const e = effetti.find(x => x.id === (b.dataset.sp || b.dataset.sc || b.dataset.sd));
+  if (!e) return;
+  if (b.dataset.sp) {
+    const a = $("audio");
+    if (suona === e.id && !a.paused) { a.pause(); suona = null; disegnaSfx(); return; }
+    a.src = e.url.split("/").map((p, i) => i < 3 ? p : encodeURIComponent(p)).join("/");
+    a.play().catch(() => {});
+    suona = e.id;
+    $("now").textContent = `Sound effect: ${e.tipo} · ${e.reel}`;
+    disegnaSfx(); disegna();
+  } else if (b.dataset.sc) {
+    await navigator.clipboard.writeText(e.percorso).catch(() => {});
+    b.textContent = "Copiato ✓";
+    setTimeout(() => { b.textContent = "Copia percorso"; }, 1500);
+  } else if (b.dataset.sd) {
+    if (confSfx !== e.id) { confSfx = e.id; disegnaSfx(); setTimeout(() => { if (confSfx === e.id) { confSfx = null; disegnaSfx(); } }, 4000); return; }
+    confSfx = null;
+    try { await api("/api/sfx/rimuovi", {id: e.id}); await caricaSfx(); } catch (err) { $("sfxJobs").prepend(Object.assign(document.createElement("div"), {className: "job err", textContent: err.message})); }
+  }
+});
+$("audio").addEventListener("ended", () => { disegnaSfx(); });
+async function avviaSfx(body, etichetta) {
+  const riga = Object.assign(document.createElement("div"), {className: "job", textContent: `⏳ ${etichetta}: in corso…`});
+  $("sfxJobs").prepend(riga);
+  try {
+    const {job} = await api("/api/sfx/estrai", body);
+    for (;;) {
+      await new Promise(r => setTimeout(r, 2500));
+      const st = (await api("/api/canzoni/job?id=" + encodeURIComponent(job.id))).job;
+      if (st.stato === "in corso") { if (st.avanzamento) riga.textContent = `⏳ ${etichetta}: ${st.avanzamento}…`; continue; }
+      if (st.stato === "errore") throw new Error(st.errore);
+      const r = st.risultato || {};
+      riga.className = "job ok";
+      riga.textContent = body.tutte ? `✓ Fatte ${r.fatti} reference: ${r.effetti} sound effect${(r.errori || []).length ? ` (${r.errori.length} reel non riusciti)` : ""}.`
+        : (r.trovati ? `✓ ${r.trovati} sound effect dal reel ${r.shortcode}.` : `✓ ${r.nota || "Nessun effetto trovato."}`);
+      await caricaSfx();
+      return;
+    }
+  } catch (err) { riga.className = "job err"; riga.textContent = `✗ ${etichetta}: ${err.message}`; }
+}
+$("sfxForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const v = $("sfxCode").value.trim();
+  const m = v.match(/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]{5,40})/) || v.match(/^([A-Za-z0-9_-]{5,40})$/);
+  if (!m) { $("sfxJobs").prepend(Object.assign(document.createElement("div"), {className: "job err", textContent: "Incolla il link o il codice di un reel."})); return; }
+  $("sfxCode").value = "";
+  avviaSfx({shortcode: m[1]}, "Sound effect del reel " + m[1]);
+});
+$("sfxTutte").onclick = () => avviaSfx({tutte: true}, "Sound effect di tutte le reference");
+caricaSfx().catch(err => { $("sfxList").innerHTML = `<div class="empty">${esc(err.message)}</div>`; })
+  .finally(() => { if (location.hash === "#sfx") setTimeout(() => $("sfx").scrollIntoView({block: "start"}), 300); });
+addEventListener("hashchange", () => { if (location.hash === "#sfx") $("sfx").scrollIntoView({block: "start", behavior: "smooth"}); });
+
+const qs = new URLSearchParams(location.search);
+if (qs.get("reel")) { $("add").value = `https://www.instagram.com/reel/${qs.get("reel")}/`; }
+carica().catch(err => { $("list").innerHTML = `<div class="empty">${esc(err.message)}</div>`; });
+</script>
+</body>
+</html>

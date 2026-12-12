@@ -1,0 +1,40 @@
+/* Tasto "Da registrare" sulle card dello Studio Contenuti: colori coerenti e leggibili in ogni stato. */
+#videosGrid .video-card-premium .card-btn-record-float,
+.video-card-premium .card-btn-record-float.card-btn-record-float {
+  left: auto !important; right: 8px !important; top: 8px !important; width: auto !important; max-width: calc(100% - 16px) !important;
+  height: 28px !important; min-height: 28px !important; padding: 0 12px !important; border-radius: 999px !important;
+  font: 600 12px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  background: rgba(255,255,255,.96) !important; color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;
+  border: 1px solid rgba(15,23,42,.14) !important; box-shadow: 0 2px 8px rgba(15,23,42,.18) !important;
+  transform: none !important; transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s !important;
+  backdrop-filter: blur(6px); white-space: nowrap !important;
+}
+#videosGrid .video-card-premium .card-btn-record-float *,
+.video-card-premium .card-btn-record-float.card-btn-record-float * { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+/* passaggio del mouse: verde scuro pieno, testo bianco */
+#videosGrid .video-card-premium .card-btn-record-float:hover,
+.video-card-premium .card-btn-record-float.card-btn-record-float:hover {
+  background: #053f3c !important; border-color: #053f3c !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 4px 14px rgba(5,63,60,.35) !important;
+}
+/* già in scaletta: rosso chiaro; al passaggio rosso pieno (= togli) */
+#videosGrid .video-card-premium .card-btn-record-float.is-queued,
+#videosGrid .video-card-premium .card-btn-record-float.active,
+.video-card-premium .card-btn-record-float.card-btn-record-float.is-queued {
+  background: #fef2f2 !important; border-color: #fecaca !important; color: #b91c1c !important; -webkit-text-fill-color: #b91c1c !important;
+}
+#videosGrid .video-card-premium .card-btn-record-float.is-queued:hover,
+#videosGrid .video-card-premium .card-btn-record-float.active:hover,
+.video-card-premium .card-btn-record-float.card-btn-record-float.is-queued:hover {
+  background: #dc2626 !important; border-color: #dc2626 !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 4px 14px rgba(220,38,38,.35) !important;
+}
+/* registrato: verde chiaro; al passaggio verde pieno */
+#videosGrid .video-card-premium .card-btn-record-float.is-done,
+.video-card-premium .card-btn-record-float.card-btn-record-float.is-done {
+  background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #047857 !important; -webkit-text-fill-color: #047857 !important;
+}
+#videosGrid .video-card-premium .card-btn-record-float.is-done:hover,
+.video-card-premium .card-btn-record-float.card-btn-record-float.is-done:hover {
+  background: #047857 !important; border-color: #047857 !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+}

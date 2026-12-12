@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><script>window.MYDRA_CIFRATO=1</script><meta name="robots" content="noindex,nofollow"><script src="/static_shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor e controllo trascrizioni · Studio Contenuti</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:#e3e3e8;--acc:#053f3c;--ok:#1a7f37;--warn:#b45309;--bad:#c0262d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Plus Jakarta Sans",-apple-system,"Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0}header a{color:var(--acc);text-decoration:none}
+nav{display:flex;gap:6px;margin-left:auto}nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1280px;margin:0 auto;padding:20px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mut{color:var(--mut);font-size:13px}
+button.b{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}
+button.b.sec{background:#e8e8ed;color:var(--ink)}button.b.ok{background:var(--ok)}button.b.warn{background:var(--warn)}
+button.b:disabled{opacity:.5;cursor:default}
+select,input[type=number],textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:10px;padding:10px}.stat b{display:block;font-size:22px}
+.colls label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:3px;cursor:pointer}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;background:#eee;margin:2px}
+.pill.warn{background:#fff3e0;color:var(--warn)}.pill.ok{background:#e6f4ea;color:var(--ok)}.pill.bad{background:#fdecec;color:var(--bad)}
+.hero-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.hero-top>div:nth-child(2){flex:1;min-width:260px}
+.hero h2{font-size:20px;margin:0 0 4px}.hero-act{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:6px;background:#94a3b8;flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 4px #1a7f3722}.dot.warn{background:var(--warn);box-shadow:0 0 0 4px #b4530922}.dot.bad{background:var(--bad);box-shadow:0 0 0 4px #c0262d22}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.fact{background:var(--bg);border-radius:10px;padding:10px 12px}.fact small{display:block;color:var(--mut);font-size:12px}.fact b{font-size:15px}
+.job{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;cursor:pointer}.job:hover{background:var(--bg)}
+.job img{width:40px;height:54px;object-fit:cover;border-radius:6px;background:#ddd;flex:none}
+.job .t{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.job .n{font-size:12px;color:var(--mut)}.job .pill{margin-left:auto;flex:none}
+.adv summary{cursor:pointer;font-weight:600}
+.howto{font-size:13px;background:#e8f3ef;border-radius:10px;padding:10px 12px;margin:0 0 12px;line-height:1.5}
+.rv{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+.list{max-height:78vh;overflow:auto}
+.it{display:flex;gap:10px;padding:8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.it:hover{background:var(--bg)}.it.on{border-color:var(--acc);background:#e8f3ef}
+.it img{width:48px;height:64px;object-fit:cover;border-radius:6px;background:#ddd;flex:none}
+.it .t{font-size:13px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.det{display:grid;grid-template-columns:280px 1fr;gap:16px}
+video{width:100%;border-radius:12px;background:#000;max-height:70vh}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+td.tm{white-space:nowrap;color:var(--acc);cursor:pointer;font-variant-numeric:tabular-nums;width:60px}
+td.or{color:var(--mut);width:40%}td textarea{width:100%;min-height:54px;resize:vertical}
+tr.now td{background:#fffbe6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+@media(max-width:900px){.rv,.det{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="pagine.css?v=20261210sf8"><script src="pagine.js?v=20261210sfx" defer></script>
+</head>
+<body>
+<header>
+  <a href="/">← Studio</a><h1 id="pgTitle">Controllo dei testi</h1>
+  <nav><button data-sec="monitor">Monitor Instagram</button><button data-sec="controllo">Controllo testi</button></nav>
+</header>
+<main>
+<section id="monitor">
+  <div class="card hero" id="hero">
+    <div class="hero-top"><span class="dot" id="heroDot"></span><div><h2 id="heroTitle">Controllo lo stato…</h2>
+      <p class="mut" id="heroText"></p></div>
+      <div class="hero-act"><button class="b" id="btnScan">Controlla Instagram adesso</button>
+        <button class="b sec" id="btnSF">Importa da SortFeed</button>
+        <button class="b sec" id="btnSFLogin">Accedi a SortFeed</button>
+        <button class="b sec" id="btnRetry" hidden>Riprova i reel con errore</button></div></div>
+    <div class="facts" id="facts"></div>
+  </div>
+
+  <div class="card">
+    <h2>Cosa sta facendo</h2>
+    <p class="mut">Ogni reel nuovo viene scaricato, trascritto e tradotto in italiano, uno alla volta. Clicca un reel per controllarne il testo.</p>
+    <div class="jobs" id="jobs"></div>
+  </div>
+
+  <div class="card">
+    <h2>Account e raccolte da seguire</h2>
+    <p id="acc">Verifico…</p>
+    <div id="colls" class="colls"></div>
+    <div class="row" style="margin-top:8px"><label><input type="checkbox" id="followAll"> Segui tutti i Salvati, non solo le raccolte scelte</label></div>
+    <div class="row" style="margin-top:10px">
+      <button class="b" id="btnColls">Salva raccolte</button>
+      <button class="b sec" id="btnCheck">Aggiorna l'elenco delle raccolte</button>
+      <button class="b sec" id="btnLogin">Accedi con un altro account</button>
+    </div>
+    <p class="mut">"Accedi" apre una finestra di Chrome solo per lo Studio: entri tu su Instagram, password e codici restano tuoi.</p>
+  </div>
+
+  <details class="card adv">
+    <summary>Impostazioni avanzate</summary>
+    <div class="row" style="margin-top:12px">
+      <label><input type="checkbox" id="enabled"> Controllo automatico attivo</label>
+      <label>Ogni <select id="interval">
+        <option value="60">1 ora</option><option value="120">2 ore</option><option value="180">3 ore</option>
+        <option value="360">6 ore</option><option value="720">12 ore</option><option value="1440">24 ore</option></select></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>Traduzione con <select id="engine">
+        <option value="claude">Claude Sonnet (poi Codex)</option><option value="codex">Codex (poi Claude)</option>
+        <option value="nessuna">Non tradurre</option></select></label>
+      <label>Precisione trascrizione <select id="model">
+        <option value="large-v3-turbo">Alta (consigliata)</option>
+        <option value="medium">Media</option><option value="small">Bassa, più veloce</option></select></label>
+      <label>Processori usati <input type="number" id="threads" min="1" max="12" style="width:60px"></label>
+      <button class="b" id="btnSave">Salva</button>
+    </div>
+    <p class="mut">Se un servizio di traduzione non risponde, lo Studio prova da solo gli altri. La trascrizione gira sul tuo PC: circa 10 minuti per reel.</p>
+    <div class="row" style="margin-top:12px"><button class="b sec" id="btnMissing">Rimetti in coda tutti i testi con problemi</button></div>
+    <p class="mut">Ritrascrive i reel senza testo o con segnali d'allarme. Può tenere occupato il PC per ore.</p>
+    <div class="grid" id="counts" style="margin-top:12px"></div>
+    <p class="mut" id="scan"></p><p id="msg" hidden></p>
+  </details>
+</section>
+
+<section id="controllo">
+  <div class="rv">
+    <div class="card">
+      <p class="howto"><b>Come si usa:</b> scegli un reel, guarda il video e leggi il testo italiano accanto.
+        Se va bene premi <b>Approva</b>; se c'è un errore correggilo direttamente nel riquadro.</p>
+      <div class="tabs" id="tabs">
+        <button data-f="da_controllare">Da controllare</button><button data-f="segnali">Possibili errori</button>
+        <button data-f="approvato">Approvati</button><button data-f="tutti">Tutti</button></div>
+      <p class="mut" id="rvCounts"></p>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="card" id="det"><p class="mut">Scegli un reel dall'elenco. In cima trovi quelli nuovi o appena rifatti, con prima quelli che hanno più possibili errori.</p></div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500)};
+async function api(url,body){const r=await fetch(url,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({ok:false,error:'Risposta non valida'}));if(!r.ok||d.ok===false)throw Error(d.error||('HTTP '+r.status));return d}
+const STATUS={pending:'in coda',downloading:'scarico',transcribing:'trascrivo/traduco',translating:'traduco',done:'fatto',error:'errore',no_speech:'senza parlato'};
+const REVIEW={da_verificare:'da controllare',da_correggere:'da correggere',approvato:'approvato',archivio:'archivio'};
+
+// ---------- navigazione
+function show(sec){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===sec));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));
+  if(sec==='controllo')loadList();history.replaceState(null,'','#'+sec);scrollTo(0,0);document.getElementById('pgTitle').textContent=sec==='controllo'?'Controllo dei testi':'Monitor Instagram';window.pcUpdate&&pcUpdate()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.sec));
+
+// ---------- monitor
+let S=null,dirty=false,known=[];
+function renderColls(list,chosen){known=list.length?list:known;const ids=new Set(chosen.map(c=>c.id));
+  const all=[...known];chosen.forEach(c=>{if(!all.some(k=>k.id===c.id))all.push(c)});
+  $('colls').innerHTML=all.length?all.map(c=>`<label><input type="checkbox" value="${esc(c.id)}" data-name="${esc(c.name)}" ${ids.has(c.id)?'checked':''}> ${esc(c.name)}</label>`).join(''):'<span class="mut">Premi "Verifica" per leggere le raccolte.</span>'}
+const JOB={pending:['in attesa',''],downloading:['scarico il video','warn'],transcribing:['trascrivo','warn'],translating:['traduco','warn'],
+  done:['fatto','ok'],error:['errore','bad'],no_speech:['senza parlato','']};
+const when=t=>{if(!t)return'—';const d=new Date(t),n=new Date();const h=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  if(d.toDateString()===n.toDateString())return'oggi alle '+h;const y=new Date(n);y.setDate(n.getDate()+1);if(d.toDateString()===y.toDateString())return'domani alle '+h;
+  return d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' alle '+h};
+const firstLine=t=>String(t||'').split('\n')[0].replace(/^\(\d+\/\d+\)\s*/,'').trim();
+async function refresh(){
+  try{S=await api('/api/collection/status')}catch(e){$('heroDot').className='dot bad';$('heroTitle').textContent='Lo Studio non risponde';$('heroText').textContent='Riapri Studio Contenuti dal Desktop.';return}
+  const a=S.account,k=S.counts,c=S.settings,err=S.instagram&&S.instagram.error,chosen=S.chosenCollections||[];
+  // soloRaccolte: lo Studio segue solo le raccolte con questo nome, le caselle sotto non contano
+  const kr=n=>String(n||'').toLowerCase().trim().replace(/\s+/g,' ').replace('studio ','studi '),solo=c.soloRaccolte||[],nomiIG=(S.collections||[]).map(x=>kr(x.name)),manca=solo.filter(n=>!nomiIG.includes(kr(n)));
+  const busy=k.downloading+k.transcribing+(k.translating||0),noColl=!solo.length&&!c.followAll&&!chosen.length;
+  let level='ok',title='Tutto funziona',text='';
+  if(err){level='bad';title='Instagram va ricollegato';text=err+' Premi "Accedi con un altro account" qui sotto, entra su Instagram e poi "Aggiorna l\'elenco delle raccolte".'}
+  else if(manca.length){level='warn';title='La raccolta "'+manca.join(', ')+'" non c\'è su @'+((a&&a.username)||'questo account');text='Lo Studio prende solo i reel di questa raccolta. Se la raccolta è su un altro account (per esempio @il.mydra), premi "Accedi con un altro account" qui sotto ed entra con quello. Se no, creala su questo account e salva lì i reel: arrivano qui da soli, trascritti e tradotti.'}
+  else if(noColl){level='warn';title='Scegli cosa seguire';text='Spunta qui sotto le raccolte di Instagram da cui prendere i reel, poi premi "Salva raccolte".'}
+  else if(!c.enabled){level='warn';title='Controllo automatico in pausa';text='Lo Studio non cerca reel nuovi da solo. Riattivalo in "Impostazioni avanzate".'}
+  else if(k.error){level='warn';title=k.error+(k.error===1?' reel non è riuscito':' reel non sono riusciti');text='Gli altri vanno avanti. Premi "Riprova i reel con errore".'}
+  else if(busy||k.pending){const n=k.pending+busy,h=n*10/60;title='Sto lavorando';text=`Trascrivo e traduco i reel uno alla volta. Ne restano ${n}: circa ${h<1?Math.round(n*10)+' minuti':Math.round(h)+(Math.round(h)===1?' ora':' ore')} se lo Studio resta aperto.`}
+  else text='Nessun reel in attesa. Controllo da solo le raccolte ogni '+(c.intervalMinutes>=60?Math.round(c.intervalMinutes/60)+' ore':c.intervalMinutes+' minuti')+'.';
+  $('heroDot').className='dot '+level;$('heroTitle').textContent=title;$('heroText').textContent=text;$('btnRetry').hidden=!k.error;
+  const ls=S.lastScan;
+  $('facts').innerHTML=[['Account',a?'@'+a.username:'non verificato'],
+    ['Seguo',solo.length?solo.join(', ')+(manca.length?' (non c\'è su Instagram)':''):c.followAll?'tutti i Salvati':chosen.length?chosen.map(x=>x.name).join(', '):'nessuna raccolta'],
+    ['Prossimo controllo',c.enabled?when(S.nextScanAt):'in pausa'],
+    ['Ultimo controllo',ls?when(ls.at)+(ls.added!=null?` · ${ls.added} nuovi`:''):'mai fatto'],
+    ['SortFeed',S.sortfeed?(S.sortfeed.error||when(S.sortfeed.at)+` · ${S.sortfeed.letti} letti, ${S.sortfeed.aggiunti} nuovi`):'mai importato']]
+    .map(([l,v])=>`<div class="fact"><small>${l}</small><b>${esc(v)}</b></div>`).join('');
+  $('acc').innerHTML=a?`Collegato come <b>@${esc(a.username)}</b>.`:'Account non ancora verificato: premi "Aggiorna l\'elenco delle raccolte".';
+  if(!dirty){$('enabled').checked=c.enabled;const iv=$('interval');if(![...iv.options].some(o=>o.value==c.intervalMinutes))iv.add(new Option('ogni '+c.intervalMinutes+' min',c.intervalMinutes));
+    iv.value=c.intervalMinutes;$('engine').value=c.translationEngine;$('model').value=c.whisperModel;$('threads').value=c.cpuThreads;$('followAll').checked=c.followAll;
+    if(!document.querySelector('#colls input:focus'))renderColls(S.collections||[],chosen)}
+  $('followAll').closest('.row').hidden=$('btnColls').hidden=!!solo.length;
+  if(solo.length)$('colls').innerHTML='<span class="mut">Lo Studio prende solo i reel della raccolta <b>'+esc(solo.join(', '))+'</b>.</span>';
+  $('msg').textContent=S.message;
+  $('counts').innerHTML=[['In attesa',k.pending],['In lavorazione',busy],['Fatti',k.done],['Errori',k.error],['Senza parlato',k.no_speech],['Reel nello Studio',k.archived]]
+    .map(([l,v])=>`<div class="stat"><b>${v||0}</b>${l}</div>`).join('');
+  $('scan').textContent=ls?`Ultimo controllo: ${ls.observed} salvati letti, ${ls.matching??'-'} nelle raccolte scelte, ${ls.added} nuovi.`:'';
+  $('jobs').innerHTML=(S.recent||[]).map(j=>{const [lab,tone]=j.keptOld?['tenuto il testo di prima','warn']:(JOB[j.status]||[j.status,'']);
+    const note=j.status==='error'?j.error:j.note;
+    return `<div class="job" data-open="${esc(j.shortcode)}"><img loading="lazy" src="${esc(j.thumb||'')}" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA='">
+      <div style="min-width:0"><div class="t">${esc(firstLine(j.title)||j.shortcode)}</div><div class="n">${j.creator?'@'+esc(j.creator)+' · ':''}${esc(note||(j.kind==='new'?'reel nuovo':'ritrascrizione'))}</div></div>
+      <span class="pill ${tone}">${esc(lab)}</span></div>`}).join('')||'<p class="mut">Nessun lavoro in corso: quando arrivano reel nuovi li vedi qui.</p>';
+}
+['enabled','interval','engine','model','threads'].forEach(id=>$(id).addEventListener('change',()=>dirty=true));
+$('btnSave').onclick=async()=>{try{await api('/api/collection/settings',{intervalMinutes:+$('interval').value,translationEngine:$('engine').value,whisperModel:$('model').value,cpuThreads:+$('threads').value});
+  await api('/api/collection/control',{action:$('enabled').checked?'start':'pause'});dirty=false;toast('Impostazioni salvate');refresh()}catch(e){toast(e.message)}};
+$('btnColls').onclick=async()=>{const sel=[...document.querySelectorAll('#colls input:checked')].map(i=>({id:i.value,name:i.dataset.name}));
+  try{await api('/api/collection/settings',{collections:sel,followAll:$('followAll').checked});toast(sel.length||$('followAll').checked?'Raccolte salvate: premi "Controlla ora" per partire subito':'Nessuna raccolta scelta');refresh()}catch(e){toast(e.message)}};
+$('btnCheck').onclick=async e=>{e.target.disabled=true;$('acc').textContent='Verifico su Instagram (circa 30 secondi)…';
+  try{const d=await api('/api/instagram/check',{});renderColls(d.collections,d.chosen);toast('Collegato come @'+d.account.username)}catch(err){toast(err.message)}finally{e.target.disabled=false;refresh()}};
+$('btnLogin').onclick=async()=>{try{const d=await api('/api/instagram/login',{});toast(d.message)}catch(e){toast(e.message)}};
+$('btnSF').onclick=async()=>{toast('Leggo SortFeed…');try{const d=await api('/api/sortfeed/import',{});toast(d.message||d.error);refresh()}catch(e){toast(e.message)}};
+$('btnSFLogin').onclick=async()=>{try{const d=await api('/api/sortfeed/login',{});toast(d.message||d.error)}catch(e){toast(e.message)}};
+$('btnScan').onclick=async()=>{try{const d=await api('/api/collection/control',{action:'scan'});toast(d.message||'Controllo avviato');setTimeout(refresh,1500)}catch(e){toast(e.message)}};
+$('btnRetry').onclick=async()=>{try{const d=await api('/api/collection/control',{action:'retry-errors'});toast(d.queued+' reel di nuovo in coda');refresh()}catch(e){toast(e.message)}};
+$('btnMissing').onclick=async()=>{if(!confirm('Rimettere in coda tutti i reel senza testo o con segnali d\'allarme? Il PC li lavora uno alla volta e può volerci qualche ora.'))return;
+  try{const d=await api('/api/transcribe-all-pending',{});toast(d.message)}catch(e){toast(e.message)}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();show('controllo');openItem(a.dataset.open)}});
+
+// ---------- controllo
+let F='da_controllare',CUR=null;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{F=b.dataset.f;loadList()});
+async function loadList(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===F));
+  const d=await api('/api/review?filter='+F+'&limit=300');const c=d.counts;
+  $('rvCounts').textContent=`${c.da_verificare} da controllare, ${c.da_correggere} da correggere, ${c.approvato} approvati, ${c.conSegnali} con possibili errori.`;
+  $('list').innerHTML=d.items.map(r=>`<div class="it ${r.shortcode===CUR?'on':''}" data-sc="${esc(r.shortcode)}">
+    <img loading="lazy" src="${esc(r.thumb||'/thumbs/avatar_default.jpg')}" onerror="this.style.visibility='hidden'">
+    <div><div class="t">${esc(r.title)}</div><div class="mut">@${esc(r.creator||'')} · ${esc(r.language||'')}</div>
+    <span class="pill ${r.review==='approvato'?'ok':r.review==='da_correggere'?'bad':''}">${REVIEW[r.review]||'archivio'}</span>${r.flags.map(f=>`<span class="pill warn">${esc(f)}</span>`).join('')}</div></div>`).join('')||'<p class="mut">Niente da mostrare qui.</p>';
+  document.querySelectorAll('.it').forEach(el=>el.onclick=()=>openItem(el.dataset.sc))}
+async function openItem(sc){CUR=sc;document.querySelectorAll('.it').forEach(el=>el.classList.toggle('on',el.dataset.sc===sc));
+  let d;try{d=await api('/api/review/item?shortcode='+encodeURIComponent(sc))}catch(e){$('det').innerHTML='<p>'+esc(e.message)+'</p>';return}
+  const v=d.item,parts=Array.isArray(v.parts)?v.parts:[],it=v.language&&!['it','italiano'].includes(String(v.language).toLowerCase());
+  const job=d.job,running=job&&job.running;
+  $('det').innerHTML=`<div class="det"><div>
+    <video id="vid" controls preload="metadata" src="${esc(v.video||v.videoUrl||('/api/play?shortcode='+encodeURIComponent(sc)))}" poster="${esc(v.thumb||'')}"></video>
+    <p><a href="${esc(v.post||v.url||'https://www.instagram.com/reel/'+sc+'/')}" target="_blank">Apri su Instagram</a> · <a href="/?reel=${esc(sc)}">Apri nello Studio</a></p>
+    <p class="mut">Lingua: ${esc(v.language||'?')} · ${esc(v.transcriptSource||'trascrizione importata')}</p></div>
+   <div><h2 style="margin:0 0 6px">${esc(v.title||sc)}</h2>
+    <p>Stato: <b>${REVIEW[d.review.status]||'archivio'}</b>${d.review.note?' — '+esc(d.review.note):''}${running?` · <span class="pill">${esc(job.progress)} da ${job.elapsed}s</span>`:''}</p>
+    <p>${d.flags.length?'<span class="mut">Possibili errori trovati in automatico: </span>'+d.flags.map(f=>`<span class="pill warn">⚠ ${esc(f)}</span>`).join(''):'<span class="pill ok">Nessun errore trovato in automatico</span>'}</p>
+    ${job&&job.result&&job.result.keptOld?`<p class="mut">${esc(job.result.error||'')}</p>`:''}
+    <div class="row" style="margin:8px 0">
+      <button class="b ok" data-act="approva">✓ Approva</button>
+      <button class="b warn" data-act="correggere">Segna da correggere</button>
+      <button class="b sec" data-act="rifai" ${running?'disabled':''} title="Riascolta il video da capo: circa 10 minuti">Rifai il testo da capo</button>
+      <button class="b sec" data-act="annulla" title="Torna al testo di prima dell'ultima modifica">Annulla ultima modifica</button></div>
+    <p class="mut">Clicca un orario per ascoltare quel punto. Le correzioni si salvano da sole quando clicchi fuori dal riquadro.</p>
+    </div></div><table style="margin-top:12px"><tr><th></th>${it?'<th class="mut" style="text-align:left">Originale</th>':''}<th class="mut" style="text-align:left">Italiano</th></tr>${parts.map((p,i)=>`<tr data-i="${i}" data-s="${+p.start||0}" data-e="${+p.end||0}"><td class="tm">${esc(p.time_str||'')}</td>
+      ${it?`<td class="or">${esc(p.original||p.orig||'')}</td>`:''}<td><textarea data-i="${i}">${esc(p.it||'')}</textarea></td></tr>`).join('')
+      ||'<tr><td class="mut">Nessun segmento di testo per questo reel.</td></tr>'}</table>`;
+  const vid=$('vid');
+  $('det').querySelectorAll('td.tm').forEach(td=>td.onclick=()=>{vid.currentTime=+td.parentNode.dataset.s;vid.play().catch(()=>{})});
+  vid.ontimeupdate=()=>$('det').querySelectorAll('tr[data-i]').forEach(tr=>tr.classList.toggle('now',vid.currentTime>=+tr.dataset.s&&vid.currentTime<+tr.dataset.e));
+  $('det').querySelectorAll('textarea').forEach(ta=>{ta.dataset.orig=ta.value;ta.onblur=async()=>{if(ta.value===ta.dataset.orig)return;
+    try{await api('/api/transcript-edit',{shortcode:sc,index:+ta.dataset.i,text:ta.value});ta.dataset.orig=ta.value;toast('Segmento salvato')}catch(e){toast(e.message)}}});
+  $('det').querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{try{
+    if(b.dataset.act==='approva'){await api('/api/review/set',{shortcode:sc,status:'approvato'});toast('Approvato');nextItem(sc)}
+    if(b.dataset.act==='correggere'){const n=prompt('Cosa non va? (facoltativo)','');if(n===null)return;await api('/api/review/set',{shortcode:sc,status:'da_correggere',note:n});toast('Segnato da correggere');loadList()}
+    if(b.dataset.act==='rifai'){await api('/api/retranscribe-job',{shortcode:sc});toast('Messo in cima alla coda: il testo attuale resta finché il nuovo non è pronto');openItem(sc)}
+    if(b.dataset.act==='annulla'){if(!confirm('Tornare al testo di prima dell\'ultima modifica? Il testo attuale resta salvato come copia.'))return;await api('/api/transcript-undo',{shortcode:sc});toast('Ripristinato');openItem(sc)}
+  }catch(e){toast(e.message)}})}
+async function nextItem(sc){await loadList();const els=[...document.querySelectorAll('.it')];const el=els.find(e=>e.dataset.sc!==sc);if(el&&F!=='tutti')openItem(el.dataset.sc)}
+
+const _open=sessionStorage.getItem('openReel');sessionStorage.removeItem('openReel');
+show(location.hash==='#controllo'||_open?'controllo':'monitor');refresh();setInterval(refresh,8000);
+window.addEventListener('hashchange',()=>show(location.hash==='#controllo'?'controllo':'monitor'));
+if(_open){F='tutti';setTimeout(()=>{loadList().then(()=>openItem(_open))},50)}
+window.addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
+</script>
+</body>
+</html>

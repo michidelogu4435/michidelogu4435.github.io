@@ -1,0 +1,63 @@
+/* Compact library workspace: visible filters (Linear), media-first browsing (Frame.io). */
+.app-main { min-width:0 !important; }
+.main-top-bar { flex-wrap:wrap !important; flex-shrink:0 !important; height:auto !important; min-height:64px; gap:10px !important; padding:12px 24px !important; }
+.main-top-bar > div { min-width:0; }
+.bankio-header-actions { flex:1 1 480px !important; min-width:0; justify-content:flex-end; flex-wrap:wrap !important; }
+.main-top-bar #searchBar { flex:1 1 180px !important; width:220px !important; max-width:320px; min-width:160px; padding-left:14px !important; }
+.content-body { padding:22px 24px !important; }
+.jg-bento-container,.jg-page-layout { min-width:0 !important; }
+.jg-bento-top-row { padding:0 0 16px !important; border:0 !important; background:transparent !important; gap:12px !important; flex-wrap:wrap; }
+.jg-greeting-wrap h2 { font-size:24px !important; margin-bottom:4px !important; }
+.jg-greeting-wrap p { font-size:12px !important; }
+.jg-live-ai-capsule { border-radius:12px !important; padding:8px 10px !important; gap:10px !important; flex-wrap:wrap; max-width:100%; }
+.jg-ai-current-label { max-width:230px; }
+.jg-stats-grid { gap:12px !important; margin:0 0 14px !important; }
+.jg-stat-card { padding:14px 16px !important; min-height:90px !important; border-radius:12px !important; cursor:pointer; }
+.jg-stat-value { font-size:29px !important; }
+.jg-stat-label { font-size:10px !important; letter-spacing:.055em !important; }
+.jg-stat-icon-circle { width:30px !important; height:30px !important; font-size:11px !important; }
+#pipeline-overview { border:1px solid #dce6e1; border-left:3px solid #67877b; border-radius:10px; background:#f9fcfa; padding:12px 16px; margin:8px 0 16px; color:#244337; }
+#pipeline-overview[data-state="attention"] { border-left-color:#b45309; background:#fffcf5; }
+.pipeline-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.pipeline-heading h2 { font-size:13px !important; margin:0 !important; font-weight:750; }
+.pipeline-heading a,#pipeline-overview a { font-size:12px; color:#07554c; }
+#pipeline-current { font-size:12px; margin:6px 0; line-height:1.5; overflow-wrap:anywhere; }
+.pipeline-stats { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px; color:#475569; }
+.pipeline-stats strong { font-variant-numeric:tabular-nums; }
+.pipeline-note { font-size:10px; color:#64748b; margin-top:5px; }
+.pipeline-access { font-size:12px; line-height:1.5; margin:5px 0; color:#047857; }
+.pipeline-access[data-warning="true"] { color:#92400e; }
+#pipeline-overview nav { margin:8px 0 0 !important; }
+#transcriptSections { margin:12px 0 8px !important; gap:6px !important; }
+#transcriptSections button { border-radius:8px !important; padding:7px 11px !important; }
+#transcriptSections [aria-pressed="true"] { background:#ecfdf5 !important; color:#053f3c !important; outline:none !important; box-shadow:inset 0 0 0 1px #86bda9; }
+#library-results { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 0; font-size:12px; color:#64748b; }
+#library-results button { font:inherit; color:#07554c; padding:5px 9px; background:white; border:1px solid #dce6e1; border-radius:7px; cursor:pointer; }
+#library-results button[hidden] { display:none; }
+.transcript-section-heading { padding:16px 0 7px !important; }
+.transcript-section-heading h2 { font-size:17px !important; }
+.transcript-section-heading p { font-size:12px !important; }
+#videosGrid { gap:16px !important; }
+#videosGrid .video-card-premium { content-visibility:auto; contain-intrinsic-size:auto 390px; border-radius:12px !important; }
+#videosGrid .card-media-wrapper { aspect-ratio:4 / 3 !important; height:auto !important; min-height:0 !important; }
+#videosGrid .card-cover-img { object-fit:cover !important; }
+.video-card-premium:focus-visible,.jg-stat-card:focus-visible { outline:3px solid #047857 !important; outline-offset:3px; }
+#mydraStaticBadge { display:none !important; }
+@media (max-width:1100px) { .bankio-header-mcp-btn > span:last-child { display:none !important; } .bankio-header-actions { flex-basis:100% !important; justify-content:flex-start; } }
+@media (max-width:767px) {
+ .app-sidebar-left { transform:translateX(-110%) !important; visibility:hidden; }
+ body.ap-sb-open .app-sidebar-left { transform:translateX(0) !important; visibility:visible; }
+ .app-main { margin-left:0 !important; width:100% !important; }
+ .main-top-bar .ap-burger { display:inline-flex !important; flex-shrink:0 !important; }
+ .main-top-bar { padding:10px 12px !important; }
+ .content-body { padding:16px 12px !important; }
+ .bankio-header-actions { gap:6px !important; width:100%; }
+ .bankio-header-actions #searchBar { max-width:none; flex-basis:100% !important; width:100% !important; }
+ .bankio-header-account-btn,.bankio-header-mcp-btn { padding:7px 10px !important; }
+ .jg-stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+ .jg-stat-card { min-height:78px !important; padding:10px !important; }
+ .jg-stat-icon-circle { display:none !important; }
+ #pipeline-overview { padding:10px 12px; }
+ .pipeline-note { font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }

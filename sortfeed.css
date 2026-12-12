@@ -1,0 +1,195 @@
+/* Studio Contenuti - stile SortFeed (misurato su app.sortfeed.com il 10/12/2026): fondo grigio caldo,
+   testo #37352f, font di sistema, menu a sinistra senza bordi, contenuto in un pannello chiaro con angoli tondi.
+   Caricato per ultimo nella pagina principale: vince sugli stili vecchi. Pulsanti e filtri sf-* li usano le sezioni. */
+:root {
+  --sf-frame: #f4f4f3; --sf-panel: #fcfcfb; --sf-white: #fff;
+  --sf-ink: #37352f; --sf-dim: #6b6a65; --sf-faint: #87867f; --sf-mute: #a5a49f;
+  --sf-line: #e6e5e2; --sf-block: #e9e9e7; --sf-hover: #f3f3f1; --sf-on: #ebebe9;
+  --sf-green: #2e9e5b; --sf-red: #c4554d;
+  --sf-font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sf-sel: inset 0 0 0 1px #d5d3ce, 0 1px 2px rgba(15,15,15,.07), 0 3px 7px rgba(15,15,15,.04);
+  --sf-lift: 0 1px 2px rgba(15,15,15,.05), 0 4px 12px rgba(15,15,15,.07);
+}
+/* apple.css mette queste variabili anche su body[data-theme] e le impone a ogni elemento: stessi selettori, valori SortFeed */
+:root, html[data-theme], body[data-theme], body.theme-dark, body.theme-light {
+  --ap-font: var(--sf-font); --ds-font: var(--sf-font);
+  --ap-text: var(--sf-ink); --ap-text-2: var(--sf-dim); --ap-line: var(--sf-line);
+}
+
+/* ---------- cornice: fondo, font, menu ---------- */
+body, .app-layout { background: var(--sf-frame) !important; color: var(--sf-ink); }
+body, body button, body input, body select, body textarea { font-family: var(--sf-font) !important; }
+.app-sidebar-left { background: var(--sf-frame) !important; border-right: 0 !important; box-shadow: none !important; }
+.app-sidebar-left .sidebar-header { border-bottom: 0 !important; }
+.app-sidebar-left .nav-section-title { color: var(--sf-faint) !important; font-size: 11.5px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
+.app-sidebar-left .nav-item-btn {
+  min-height: 30px !important; height: auto !important; padding: 5px 8px !important; margin: 1px 10px !important;
+  border: 0 !important; border-radius: 6px !important; box-shadow: none !important;
+  background: transparent !important; color: var(--sf-ink) !important; font-size: 13.5px !important; font-weight: 400 !important;
+}
+.app-sidebar-left .nav-item-btn:hover { background: var(--sf-on) !important; }
+.app-sidebar-left .nav-item-btn.active { background: var(--sf-on) !important; border: 0 !important; box-shadow: none !important; font-weight: 500 !important; color: var(--sf-ink) !important; }
+/* le etichette hanno font-weight in linea (650) e bankio mette 800 sulla voce attiva: in SortFeed il testo è normale */
+.app-sidebar-left .nav-item-btn span, .app-sidebar-left .nav-item-btn div { font-weight: inherit !important; }
+.app-sidebar-left .nav-item-btn.active * { color: var(--sf-ink) !important; font-weight: inherit !important; }
+.app-sidebar-left .nav-item-btn svg, .app-sidebar-left .nav-item-btn .jg-nav-icon,
+.app-sidebar-left .nav-item-btn.active svg, .app-sidebar-left .nav-item-btn.active .jg-nav-icon { color: var(--sf-dim) !important; stroke: var(--sf-dim) !important; }
+.app-sidebar-left .nav-item-btn .badge-pill, .app-sidebar-left .nav-item-btn.active .badge-pill {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--sf-mute) !important; font-weight: 400 !important;
+}
+
+/* pannello del contenuto: solo dove il menu sta di fianco (sotto i 1181 px il menu si apre sopra) */
+@media (min-width: 1181px) {
+  .app-main {
+    background: var(--sf-panel) !important; margin: 10px 10px 10px 0 !important; height: calc(100vh - 20px) !important;
+    border-radius: 11px !important; box-shadow: 0 0 0 1px rgba(15,15,15,.05), 0 1px 2px rgba(15,15,15,.03) !important;
+  }
+}
+.main-top-bar { background: var(--sf-panel) !important; border-bottom: 1px solid var(--sf-line) !important; box-shadow: none !important; }
+
+/* ---------- pulsanti e filtri comuni ---------- */
+.sf-btn {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; min-height: 30px !important; padding: 0 11px !important;
+  border: 0 !important; border-radius: 6px !important; background: var(--sf-white) !important; color: var(--sf-ink) !important; box-shadow: var(--sf-sel) !important;
+  font: 600 12.5px/1.2 var(--sf-font) !important; cursor: pointer !important; white-space: nowrap !important; text-decoration: none !important;
+}
+.sf-btn:hover { background: var(--sf-hover) !important; }
+.sf-btn.sf-primary { background: var(--sf-ink) !important; color: #fff !important; box-shadow: none !important; }
+.sf-btn.sf-primary:hover { background: #24231f !important; }
+.sf-btn.sf-ghost { background: transparent !important; box-shadow: none !important; color: var(--sf-dim) !important; font-weight: 500 !important; }
+.sf-btn.sf-ghost:hover { background: var(--sf-on) !important; color: var(--sf-ink) !important; }
+.sf-btn.sf-danger:hover { color: var(--sf-red); }
+.sf-btn:focus-visible, .sf-seg button:focus-visible { outline: 2px solid var(--sf-ink); outline-offset: 2px; }
+.sf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.sf-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 8px; background: var(--sf-block); }
+.sf-seg button {
+  min-height: 28px !important; padding: 0 10px !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: var(--sf-dim) !important;
+  font: 500 12.5px/1.2 var(--sf-font) !important; cursor: pointer !important;
+}
+.sf-seg button span { color: var(--sf-mute); margin-left: 3px; font-variant-numeric: tabular-nums; }
+.sf-seg button:hover { color: var(--sf-ink) !important; }
+.sf-seg button.on { background: var(--sf-white) !important; color: var(--sf-ink) !important; font-weight: 600 !important; box-shadow: 0 1px 2px rgba(15,15,15,.08) !important; }
+.sf-seg button.on span { color: var(--sf-dim) !important; }
+
+@media (prefers-reduced-motion: reduce) { .sf-btn, .sf-seg button { transition: none; } }
+
+/* ---------- Profili Instagram (#panelFollowers): stesse misure della pagina iniziale (Studio Contenuti) ----------
+   card come .video-card-premium (bordo #e2e8f0, angoli 12px), riquadri come .jg-filter-bar (angoli 10px),
+   pulsanti come .jg-pill-btn (8px, grassetto 12.5px), ricerca a pillola come #searchBar. */
+#panelFollowers { padding: 4px 4px 24px !important; }
+#panelFollowers #content-own-profile { background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 14px 16px !important; margin: 0 0 14px !important;
+  box-shadow: none !important; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#panelFollowers #content-own-profile h3 { font-size: 13px !important; font-weight: 700 !important; margin: 0 !important; color: #053f3c !important;
+  background: #fff; border: 1px solid #053f3c; border-radius: 8px; padding: 7px 14px; box-shadow: 0 4px 14px rgba(5,63,60,.35); }
+#panelFollowers #content-own-profile p { font-size: 13px !important; margin: 0 !important; color: var(--sf-ink) !important; }
+#panelFollowers .profiles-heading h2 { display: none !important; }
+#panelFollowers .profiles-heading p { font-size: 13px !important; color: var(--sf-ink) !important; margin: 0 0 12px !important; padding: 0 4px; }
+#panelFollowers .profiles-search { display: flex; align-items: center; gap: 14px; margin: 0 0 14px !important; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; }
+#panelFollowers #followerSearchInput { background: #fff !important; border: 1px solid #eaecf0 !important; border-radius: 9999px !important; height: 38px !important; min-height: 38px !important;
+  width: 320px !important; max-width: 100%; padding: 0 16px !important; font-size: 13px !important; font-weight: 500 !important; color: #0f172a !important; box-shadow: 0 1px 2px rgba(15,23,42,.03) !important; }
+#panelFollowers #followerSearchInput:focus { border-color: #053f3c !important; box-shadow: 0 0 0 3px rgba(5,63,60,.12) !important; outline: none !important; }
+#panelFollowers #followerCountDisplay { font-size: 13px !important; color: var(--sf-ink) !important; }
+#panelFollowers .followers-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)) !important; gap: 20px !important; }
+#panelFollowers .profile-card-clean { background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 16px !important;
+  box-shadow: none !important; display: flex !important; flex-direction: column; gap: 10px; transition: border-color .15s; }
+#panelFollowers .profile-card-clean:hover { border-color: #d2d2d7 !important; box-shadow: none !important; }
+#panelFollowers .profile-identity { display: flex !important; align-items: center !important; gap: 10px !important; margin: 0 !important; }
+#panelFollowers .profile-avatar-clean { width: 40px !important; height: 40px !important; min-width: 40px !important; border-radius: 50% !important; background: #e6f0ee !important;
+  color: #053f3c !important; font-size: 12px !important; font-weight: 700 !important; display: grid !important; place-items: center !important; border: 0 !important; overflow: hidden; }
+#panelFollowers .profile-identity h3 { font-size: 13px !important; font-weight: 600 !important; margin: 0 !important; color: var(--sf-ink) !important; line-height: 1.3 !important; word-break: break-all; }
+#panelFollowers .profile-identity p { font-size: 11.5px !important; font-weight: 500 !important; margin: 2px 0 0 !important; color: var(--sf-ink) !important; }
+#panelFollowers .profile-bio { font-size: 12.5px !important; color: var(--sf-ink) !important; margin: 0 !important; line-height: 1.45 !important; }
+#panelFollowers .content-profile-stats { font-size: 11.5px !important; font-weight: 500 !important; color: #2e6b55 !important; background: #eef6f2; border-radius: 6px; padding: 6px 8px !important; margin: 0 !important; line-height: 1.45 !important; }
+#panelFollowers .profile-card-actions { display: flex !important; align-items: center !important; gap: 8px !important; margin-top: auto !important; padding-top: 4px; flex-wrap: nowrap; }
+#panelFollowers .profile-card-clean .profile-card-actions > a, #panelFollowers .profile-card-clean .profile-card-actions > button {
+  display: inline-flex !important; align-items: center !important; height: 32px !important; min-height: 32px !important; padding: 0 12px !important; padding-inline: 12px !important; border-radius: 8px !important; white-space: nowrap; flex: 0 0 auto;
+  font-size: 12.5px !important; font-weight: 700 !important; text-decoration: none !important; box-shadow: none !important; cursor: pointer; transition: background .15s, border-color .15s; }
+#panelFollowers .profile-card-actions a { background: #f8fafc !important; border: 1px solid #eaecf0 !important; color: #0f172a !important; }
+#panelFollowers .profile-card-actions a:hover { background: #fff !important; border-color: #cbd5e1 !important; text-decoration: none !important; }
+#panelFollowers .profile-card-actions button { background: #053f3c !important; border: 1px solid #053f3c !important; color: #fff !important; }
+#panelFollowers .profile-card-actions button:hover { background: #0a5551 !important; }
+
+/* ---------- Impostazioni (#panelSettings): stesse misure della pagina iniziale (Studio Contenuti) ----------
+   sezioni con titolo e descrizione brevi, indice in alto, riquadri bianchi bordo #e2e8f0 angoli 12px,
+   pulsanti 8px grassetto 12.5px (chiari #f8fafc/#eaecf0, principale verde scuro #053f3c), campi a pillola, testo #37352f 13px.
+   "body" davanti: vince su recording_workspace.css e workspace_ui.css, caricati prima. */
+body #panelSettings { padding: 4px 4px 32px !important; }
+body #panelSettings .settings-workspace { max-width: 1040px !important; margin: 0 auto !important; color: #37352f; font-size: 13px; }
+body #panelSettings .settings-heading { margin: 0 0 18px !important; padding: 8px 0 0; }
+body #panelSettings .settings-heading h2 { display: none !important; }
+body #panelSettings .settings-heading p { font-size: 13px !important; color: #37352f !important; margin: 0 0 10px !important; }
+body #panelSettings .settings-index { display: flex; flex-wrap: wrap; gap: 6px; }
+body #panelSettings .settings-index a { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 9999px; border: 1px solid #eaecf0; background: #fff;
+  color: #0f172a !important; font-size: 12.5px; font-weight: 600; text-decoration: none !important; }
+body #panelSettings .settings-index a:hover { border-color: #cbd5e1; background: #f8fafc; }
+body #panelSettings .settings-index a:focus-visible { outline: 2px solid #053f3c; outline-offset: 2px; }
+body #panelSettings .settings-group { margin: 0 0 26px; scroll-margin-top: 96px; }
+body #panelSettings .settings-group-head { margin: 0 0 10px; padding: 0 2px; }
+body #panelSettings .settings-group-head h2 { font-size: 15px !important; font-weight: 700 !important; color: #0f172a !important; margin: 0 !important; letter-spacing: -.005em; }
+body #panelSettings .settings-group-head p { font-size: 12.5px !important; color: #64748b !important; margin: 2px 0 0 !important; }
+body #panelSettings .settings-card { background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 18px 20px !important; margin: 0 0 12px !important; box-shadow: none !important; }
+body #panelSettings .settings-card h3, body #panelSettings .settings-card summary { font-size: 13.5px !important; font-weight: 700 !important; color: #0f172a !important; margin: 0 0 4px !important; letter-spacing: 0 !important; min-height: 0 !important; }
+body #panelSettings .settings-card summary { cursor: pointer; }
+body #panelSettings .settings-card p, body #panelSettings .settings-hint { font-size: 12.5px !important; color: #64748b !important; line-height: 1.5 !important; margin: 4px 0 10px !important; }
+body #panelSettings .settings-card > p:first-of-type { color: #37352f !important; font-size: 13px !important; }
+body #panelSettings label { font-size: 13px !important; color: #37352f !important; font-weight: 600 !important; }
+body #panelSettings input[type=number], body #panelSettings input[type=text], body #panelSettings select {
+  background: #fff !important; border: 1px solid #eaecf0 !important; border-radius: 9999px !important; height: 36px !important; min-height: 36px !important;
+  padding: 0 14px !important; font-size: 13px !important; font-weight: 500 !important; color: #0f172a !important; box-shadow: 0 1px 2px rgba(15,23,42,.03) !important; max-width: 320px; }
+body #panelSettings select { padding-right: 32px !important; width: auto !important; max-width: 100% !important; align-self: flex-start; }
+body #panelSettings input[type=number] { width: 140px !important; align-self: flex-start; }
+body #panelSettings input:focus, body #panelSettings select:focus { border-color: #053f3c !important; box-shadow: 0 0 0 3px rgba(5,63,60,.12) !important; outline: none !important; }
+body #panelSettings input[type=checkbox] { accent-color: #053f3c; width: 16px; height: 16px; }
+body #panelSettings .settings-card button:not(.pr-lib button), body #panelSettings .settings-link-button, body #panelSettings .settings-actions a {
+  display: inline-flex !important; align-items: center !important; justify-content: center; gap: 6px; height: 34px !important; min-height: 34px !important; width: auto !important;
+  padding: 0 13px !important; border-radius: 8px !important; border: 1px solid #eaecf0 !important; background: #f8fafc !important; color: #0f172a !important;
+  font-size: 12.5px !important; font-weight: 700 !important; line-height: 1 !important; box-shadow: none !important; text-decoration: none !important; cursor: pointer; white-space: nowrap; }
+body #panelSettings .settings-card button:not(.pr-lib button):hover, body #panelSettings .settings-link-button:hover, body #panelSettings .settings-actions a:hover { background: #fff !important; border-color: #cbd5e1 !important; }
+body #panelSettings .settings-card button:focus-visible, body #panelSettings .settings-actions a:focus-visible { outline: 2px solid #053f3c !important; outline-offset: 2px; }
+body #panelSettings .settings-card button.settings-primary:not(.pr-lib button), body #panelSettings .settings-card .jg-btn-transcribe-trigger:not(.pr-lib button) { background: #053f3c !important; border-color: #053f3c !important; color: #fff !important; }
+body #panelSettings .settings-card button.settings-primary:not(.pr-lib button):hover, body #panelSettings .settings-card .jg-btn-transcribe-trigger:not(.pr-lib button):hover { background: #0a5551 !important; }
+body #panelSettings .settings-card button:disabled { opacity: .55; cursor: wait; }
+body #panelSettings .settings-toggle { margin: 12px 0 !important; }
+body #panelSettings .settings-form-row, body #panelSettings .settings-actions { gap: 8px 10px !important; margin: 10px 0 !important; }
+body #panelSettings .settings-facts { border-top: 1px solid #e2e8f0 !important; padding: 12px 0 0 !important; margin-top: 12px !important; gap: 0 !important; }
+body #panelSettings .settings-facts > div { border-left: 1px solid #e2e8f0; padding: 0 14px !important; background: transparent !important; }
+body #panelSettings .settings-facts > div:first-child { border-left: 0; padding-left: 0 !important; }
+body #panelSettings .settings-facts span, body #panelSettings dt { font-size: 11.5px !important; color: #64748b !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; }
+body #panelSettings .settings-facts strong, body #panelSettings dd { font-size: 13.5px !important; font-weight: 700 !important; color: #0f172a !important; }
+body #panelSettings .settings-assistant-status { font-size: 12.5px !important; color: #64748b !important; margin: 0 0 0 4px !important; cursor: pointer; }
+body #panelSettings .settings-history-row { font-size: 12.5px !important; border-bottom: 1px solid #f1f5f9 !important; }
+body #panelSettings .jg-live-ai-capsule { background: #f8fafc !important; border: 1px solid #eaecf0 !important; border-radius: 10px !important; box-shadow: none !important; padding: 8px 8px 8px 12px !important; margin: 10px 0 12px !important; }
+body #panelSettings .jg-ai-icon-dot { background: #e6f0ee !important; color: #053f3c !important; }
+body #panelSettings #liveTranscribeBadge { color: #64748b !important; font-weight: 600 !important; font-size: 11px !important; letter-spacing: 0 !important; }
+body #panelSettings .jg-ai-current-label { font-size: 12.5px !important; font-weight: 600 !important; color: #0f172a !important; }
+body #panelSettings .jg-stats-grid { gap: 10px !important; margin: 0 0 12px !important; }
+body #panelSettings .jg-stat-card, body #panelSettings .jg-stat-card.active { background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 12px 14px !important;
+  transform: none !important; box-shadow: none !important; outline: none !important; min-height: 0 !important; }
+body #panelSettings .jg-stat-label { font-size: 11.5px !important; font-weight: 600 !important; color: #64748b !important; letter-spacing: 0 !important; text-transform: none !important; }
+body #panelSettings .jg-stat-value { font-size: 22px !important; font-weight: 700 !important; color: #0f172a !important; }
+body #panelSettings .jg-stat-icon-circle { background: #f1f5f9 !important; color: #64748b !important; font-size: 10.5px !important; font-weight: 700 !important; box-shadow: none !important; }
+body #panelSettings #pipeline-overview { background: #f8fafc !important; border: 1px solid #eaecf0 !important; border-radius: 10px !important; box-shadow: none !important; padding: 12px 14px !important; }
+body #panelSettings #pipeline-overview h2 { font-size: 13px !important; font-weight: 700 !important; color: #0f172a !important; }
+body #panelSettings #pipeline-overview a { color: #053f3c !important; font-size: 12.5px !important; font-weight: 600; }
+body #panelSettings .settings-procedure { padding: 14px 16px !important; }
+/* la libreria delle procedure (procedure_ui.css) tiene le sue misure anche qui dentro */
+body #panelSettings .pr-lib button { min-height: 0 !important; font-size: 12.5px !important; }
+body #panelSettings .pr-lib a.pr-btn { text-decoration: none !important; color: #0f172a !important; font-size: 12.5px !important; }
+body #panelSettings .pr-lib .pr-md p, body #panelSettings .pr-lib .pr-group-hint { color: inherit !important; font-size: inherit !important; margin: 0 0 10px !important; }
+body #panelSettings .pr-lib .pr-group-hint { color: #64748b !important; font-size: 11.5px !important; margin: 0 8px 6px !important; }
+body #panelSettings .pr-lib .pr-mut { color: #64748b !important; font-size: 12.5px !important; }
+body #panelSettings .pr-lib .pr-lead { color: #64748b !important; }
+body #panelSettings .pr-lib .pr-path { margin: 18px 0 0 !important; }
+body #panelSettings .pr-lib .pr-item { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 8px !important; padding: 7px 10px !important; margin: 0 !important; width: 100% !important; text-align: left !important; }
+body #panelSettings .pr-lib .pr-item:hover { background: #f8fafc !important; }
+body #panelSettings .pr-lib .pr-item.on { background: #e6f0ee !important; }
+body #panelSettings .pr-lib .pr-item small { color: #64748b !important; font-weight: 400 !important; }
+body #panelSettings .pr-lib .pr-chips button { background: #fff !important; border: 1px solid #eaecf0 !important; border-radius: 9999px !important; color: #0f172a !important; box-shadow: none !important; height: 32px !important; padding: 0 12px !important; }
+body #panelSettings .pr-lib .pr-chips button.on { background: #053f3c !important; border-color: #053f3c !important; color: #fff !important; }
+body #panelSettings .pr-lib .pr-chips button.on span { color: #cde3de !important; }
+body #panelSettings .pr-lib .pr-dot { display: inline-block !important; width: 8px !important; height: 8px !important; background: #2e9e5b !important; border-radius: 50% !important; }
+body #panelSettings .pr-lib .pr-tag { background: #053f3c !important; color: #fff !important; padding: 0 10px !important; border-radius: 9999px !important; font-size: 11.5px !important; }
+body #panelSettings .pr-lib .pr-tag-soft { background: #f1f5f9 !important; color: #0f172a !important; }
+body #panelSettings .pr-lib .pr-md code { background: #f1f5f9 !important; padding: 1px 5px !important; border-radius: 4px !important; }
+@media (max-width: 700px) { body #panelSettings .settings-card { padding: 14px !important; } body #panelSettings .settings-facts > div { border-left: 0; padding: 0 !important; } }

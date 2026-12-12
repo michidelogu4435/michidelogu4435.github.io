@@ -1,0 +1,21 @@
+/* Studio v2 (10/12/2026): un solo stile sopra i fogli vecchi. Referenze: Linear (menu), Pinterest/Spotify (schede), Airbnb (filtri). */
+:root { --v2-acc: #053f3c; --v2-mint: #e6f0ef; --v2-line: #e5e7eb; --v2-mut: #64748b; }
+
+/* Menu: ora in sortfeed.css (stile SortFeed) */
+
+/* Filtri stile Airbnb: il pannello soglie parte chiuso (studio_design.js), nota tecnica nascosta */
+#metric-filters .metric-coverage-note { display: none !important; }
+
+/* Schede stile Pinterest: azioni secondarie solo al passaggio del mouse o col focus */
+#videosGrid .video-card-premium .ap-copy-quick, #videosGrid .video-card-premium .card-btn-action-secondary, #videosGrid .video-card-premium .ap-redo {
+  opacity: 0 !important; transition: opacity .15s;
+}
+#videosGrid .video-card-premium:hover .ap-copy-quick, #videosGrid .video-card-premium:focus-within .ap-copy-quick,
+#videosGrid .video-card-premium:hover .card-btn-action-secondary, #videosGrid .video-card-premium:focus-within .card-btn-action-secondary,
+#videosGrid .video-card-premium:hover .ap-redo, #videosGrid .video-card-premium:focus-within .ap-redo { opacity: 1 !important; }
+#videosGrid .video-card-premium { border-radius: 12px !important; transition: box-shadow .15s, transform .15s; }
+#videosGrid .video-card-premium:hover { box-shadow: 0 4px 12px rgba(28, 25, 23, .08) !important; }
+@media (hover: none) { #videosGrid .video-card-premium .ap-copy-quick, #videosGrid .video-card-premium .card-btn-action-secondary, #videosGrid .video-card-premium .ap-redo { opacity: 1 !important; } }
+
+/* Timecode nel colore unico (prima blu #2563eb) */
+body .rt-row-head .rt-time { color: var(--v2-acc) !important; background: var(--v2-mint) !important; border-color: transparent !important; }

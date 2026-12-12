@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><script>window.MYDRA_CIFRATO=1</script><meta name="robots" content="noindex,nofollow"><script src="/static_shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaletta · Studio Contenuti</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:#e3e3e8;--acc:#053f3c;--ok:#1a7f37;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Plus Jakarta Sans",-apple-system,"Segoe UI",Inter,system-ui,sans-serif;background:#f4f5f7;color:var(--ink)}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0}a{color:var(--acc);text-decoration:none}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;max-width:1500px;margin:0 auto;padding:20px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.mut{color:var(--mut);font-size:13px}.rules li{margin:4px 0}
+.plan{display:grid;grid-template-columns:110px 1fr;gap:16px;cursor:pointer;transition:box-shadow .15s}
+.plan:hover,.clk:hover{box-shadow:0 0 0 2px #cfe6df}.sel{box-shadow:0 0 0 2px var(--acc)!important}
+.plan img{width:110px;height:150px;object-fit:cover;border-radius:10px;background:#ddd}
+.plan h3{margin:0 0 4px;font-size:17px}
+.big{font-weight:800;letter-spacing:.3px;background:#111;color:#fff;display:inline-block;padding:4px 10px;border-radius:6px;font-size:13px;margin:4px 0}
+.hook{font-style:italic;margin:6px 0}details{margin-top:6px}summary{cursor:pointer;color:var(--acc)}
+pre{white-space:pre-wrap;font:inherit;background:var(--bg);padding:10px;border-radius:8px;margin:6px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;background:#eee}
+.pill.ok{background:#e6f4ea;color:var(--ok)}.pill.warn{background:#fff3e0;color:var(--warn)}
+.score{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;font-weight:800;color:#fff;flex:none}
+select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:6px}
+td{border-top:1px solid var(--line);padding:6px;vertical-align:top}tr.clk{cursor:pointer}
+td img{width:44px;height:58px;object-fit:cover;border-radius:6px;background:#ddd}
+.bar{height:8px;border-radius:4px;background:#e8e8ed;overflow:hidden;width:110px;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#053f3c,#3fa58c)}
+.why{font-size:12px;color:var(--mut)}
+#viewer{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;overflow-x:hidden}
+#viewer video{width:100%;border-radius:12px;background:#000;max-height:62vh;display:block}
+#viewer .seg{font-size:13px;padding:4px 6px;border-radius:6px;cursor:pointer}#viewer .seg:hover{background:var(--bg)}
+#viewer .seg.now{background:#fffbe6}#viewer .seg b{color:var(--acc);font-weight:600;margin-right:6px}
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}.parts div{background:var(--bg);border-radius:6px;padding:4px;text-align:center;font-size:11px}
+.parts b{display:block;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.add{border:0;background:var(--acc);color:#fff;border-radius:9px;padding:7px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.add.done{background:#e6f4ea;color:var(--ok);cursor:default}.add.rm{background:#f1f1f4;color:var(--mut);font-weight:500}
+.cons{font-size:12px;color:var(--acc);margin-top:3px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+.add.how{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+/* Come rifarlo uguale: tre schede (Modello, Misure, Passi), un solo pulsante principale, comandi secondari in fondo */
+.av{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:13px}
+.av .rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.av .rf-head h4{margin:0;font-size:14px;font-weight:600}
+.av .rf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#ececea;border-radius:8px;padding:2px;margin-bottom:4px}
+.av .rf-tabs button{border:0!important;background:transparent!important;color:var(--mut)!important;border-radius:6px!important;padding:6px 0!important;font-size:12.5px;font-weight:500;cursor:pointer;box-shadow:none!important}
+.av .rf-tabs button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(15,15,15,.1)!important}
+.av [data-p]{display:none}.av [data-p].on{display:block}
+.av .rf-lab{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.av .rf-formula{background:#f6f6f4;border-left:3px solid var(--ink);border-radius:3px 8px 8px 3px;padding:10px 12px;font-size:14px;line-height:1.45;font-weight:500}
+.av .rf-tipo{color:var(--mut);font-size:12.5px;margin-top:6px}
+.av ul.rf-list,.av ol.rf-steps{margin:0;padding:0;list-style:none}
+.av ul.rf-list li{position:relative;padding:3px 0 3px 14px}.av ul.rf-list li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:#bdbbb5}
+.av ol.rf-steps{counter-reset:s}.av ol.rf-steps li{counter-increment:s;position:relative;padding:3px 0 7px 30px}
+.av ol.rf-steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.av .rf-tl{border-left:2px solid #e6e5e2;margin-left:5px}.av .rf-tl>div{position:relative;padding:2px 6px 10px 14px;border-radius:6px}
+.av .rf-tl>div::before{content:"";position:absolute;left:-7px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.av .rf-tl>div[data-t]{cursor:pointer}.av .rf-tl>div[data-t]:hover{background:#f6f6f4}
+.av .rf-tl .t{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}.av .rf-tl .p{font-weight:600}.av .rf-tl .s{font-size:12px;color:var(--mut);margin-top:2px}
+.av .rf-pre{position:relative}.av .rf-pre pre{margin:0;max-height:300px;overflow:auto;font-size:12.5px;padding-right:64px}
+.av .rf-pre button{position:absolute;top:6px;right:6px;min-height:24px!important;padding:0 9px!important;font-size:12px!important}
+.av .rf-box{background:#f6f6f4;border-radius:8px;padding:8px 10px;margin:6px 0}.av .rf-box b{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
+.av .rf-warn{background:#fff8e6;border-radius:8px;padding:6px 10px}.av .rf-warn li::before{background:#d9a21b!important}
+.av .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:14px 0 4px}.av .kv b{color:var(--mut);font-weight:500}
+.av img{width:100%;border-radius:8px;margin:4px 0 0;cursor:zoom-in;background:#ddd;display:block}
+.av .rf-empty{text-align:center;padding:18px 14px;background:#f6f6f4;border-radius:10px;margin-top:10px}.av .rf-empty p{margin:0 0 12px;color:var(--mut)}
+.av .rf-spin{width:22px;height:22px;margin:0 auto 10px;border:2px solid #d5d3ce;border-top-color:var(--ink);border-radius:50%;animation:rfspin .8s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+.av details{margin-top:14px}.av details pre{font-size:12px;max-height:340px;overflow:auto}
+.av .rf-foot{display:flex;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+.av .rf-foot button{background:none!important;border:0!important;padding:0!important;color:var(--mut)!important;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.av .rf-foot button:hover{color:var(--ink)!important}
+.txt{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.txt-h{font-size:14px;font-weight:600;margin-bottom:6px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}#viewer{position:static;max-height:none}}
+</style>
+<link rel="stylesheet" href="pagine.css?v=20261210sf8"><script src="pagine.js?v=20261210sfx" defer></script>
+<script src="coach.js?v=20261210f"></script>
+</head>
+<body>
+<header><a href="/">← Studio</a><h1>Scaletta</h1>
+  <nav><button data-sec="piano">Piano</button><button data-sec="registrare">Da registrare</button><button data-sec="classifica">Classifica viralità</button></nav>
+</header>
+<div class="layout">
+<main>
+<section id="piano">
+  <div class="card"><b>Come è fatta.</b> I primi 10 video li ho scelti io dalla classifica e adattati a ciò che ha già funzionato su @ilmydra; gli altri li carichi tu dalla scheda "Classifica viralità". Clicca un video per vederlo di fianco.
+    <ul class="rules" id="rules"></ul></div>
+  <div id="items"></div>
+</section>
+<section id="registrare">
+  <div class="card"><b>Da registrare, in ordine di viralità.</b> Sono i reel che hai segnato "Da registrare" nello Studio, ordinati per punteggio: parti dall'alto. Clicca per vederli di fianco.</div>
+  <div class="card"><table><thead><tr><th>Voto</th><th></th><th>Reel</th><th>Viste</th><th>× follower</th><th>Perché</th><th></th></tr></thead><tbody id="todo"></tbody></table></div>
+</section>
+<section id="classifica">
+  <div class="card"><div class="tabs" id="gtabs">
+      <button data-g="consigliati">⭐ Consigliati</button><button data-g="piuVirali">🔥 Più virali</button><button data-g="menoVirali">Meno virali</button></div>
+    <p id="gdesc" style="margin:10px 0 0"></p>
+    <details class="mut"><summary>Come calcolo il voto su 100</summary>
+      Viralità relativa (visualizzazioni divise per i follower del creator) fino a 35, visualizzazioni 15, coinvolgimento 10,
+      adatto a @ilmydra 25 (liste numerate, mentalità, volti famosi, storie), opportunità 15 (lingua straniera da portare in italiano, durata 20-50 s, testo affidabile).
+      <span id="tot"></span></details></div>
+  <div class="card"><table><thead><tr><th>#</th><th></th><th>Reel</th><th>Voto</th><th>Viste</th><th>× follower</th><th>Perché</th><th></th></tr></thead><tbody id="rank"></tbody></table></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<aside id="viewer" class="card"><p class="mut">Clicca un video del piano o della classifica: qui vedi il reel, il voto e il testo tradotto, frase per frase.</p></aside>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' Mln':n>=1e3?Math.round(n/1e3)+'k':String(n||'-');
+const col=s=>s>=60?'#1a7f37':s>=50?'#0b6e63':s>=40?'#b45309':'#8e8e93';
+const STATI=['da girare','girato','montato','programmato','pubblicato'];
+let BY={},G={},IN=new Set(),GROUP='consigliati';
+const GDESC={consigliati:'<b>Quelli che girerei io adesso:</b> voto alto, testo già tradotto e affidabile, non ancora in scaletta. Premi “Carica in scaletta” e lo trovi nel Piano con gancio e testo pronti.',
+  piuVirali:'<b>I reel salvati con il voto più alto</b>: hanno fatto molte più visualizzazioni dei follower del loro creator.',
+  menoVirali:'<b>I reel con il voto più basso</b>: pochi numeri o poco adatti al tuo profilo. Meglio lasciarli per ultimi.'};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500)};
+const nice=r=>{const t=String(r.title||'').split('\n')[0].replace(/^\(\d+\/\d+\)\s*/,'').trim();return(/^video salvato/i.test(t)||!t)?(r.hook||t||r.shortcode):t};
+const addBtn=sc=>IN.has(sc)?'<button class="add done" disabled>✓ In scaletta</button>':`<button class="add" data-add="${esc(sc)}">Carica in scaletta</button>`;
+const howBtn=sc=>`<button class="add how" data-how="${esc(sc)}" title="Analizza sottotitoli, tagli, zoom e audio per rifarlo uguale">🎬 Come rifarlo</button>`;
+function show(sec){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===sec));
+  document.querySelectorAll('nav button[data-sec]').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));history.replaceState(null,'','#'+sec);window.pcUpdate&&pcUpdate()}
+document.querySelectorAll('nav button[data-sec]').forEach(b=>b.onclick=()=>show(b.dataset.sec));
+function row(r,first){return `<tr class="clk" data-sc="${esc(r.shortcode)}"><td>${first}</td><td><img loading="lazy" src="${esc(r.thumb||'')}" onerror="this.style.visibility='hidden'"></td>
+  <td><b>${esc(nice(r).slice(0,90))}</b><div class="mut">@${esc(r.creator)} · ${esc(r.format)} · ${r.duration||'?'} s</div>${r.consiglio?`<div class="cons">${esc(r.consiglio)}</div>`:''}</td>
+  ${first===r.rank?`<td><b>${r.score}</b><br><span class="bar"><i style="width:${r.score}%"></i></span></td>`:''}
+  <td>${fmt(r.views)}</td><td>${r.ratio?r.ratio+'×':'-'}</td><td class="why">${esc(r.why.join(' · '))}</td><td>${addBtn(r.shortcode)}<div style="height:6px"></div>${howBtn(r.shortcode)}</td></tr>`}
+function renderGroup(){document.querySelectorAll('#gtabs button').forEach(b=>{b.classList.toggle('on',b.dataset.g===GROUP)});
+  $('gdesc').innerHTML=GDESC[GROUP];const list=G[GROUP]||[];
+  $('rank').innerHTML=list.map(r=>row(r,r.rank)).join('')||'<tr><td class="mut">Niente da mostrare.</td></tr>';
+  if(window.coach){coach(G.consigliati||[],G.profilo);coachShow(GROUP==='consigliati')}
+  bindRows()}
+document.querySelectorAll('#gtabs button').forEach(b=>b.onclick=()=>{GROUP=b.dataset.g;renderGroup()});
+function bindRows(){document.querySelectorAll('tr.clk').forEach(t=>t.onclick=e=>{if(e.target.closest('[data-add]'))return;openViewer(t.dataset.sc,PLAN.find(p=>(p.reference||[]).includes(t.dataset.sc)),!!e.target.closest('[data-how]'))});
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=async e=>{e.stopPropagation();b.disabled=true;b.textContent='Carico…';
+    try{const r=await fetch('/api/scaletta/aggiungi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({shortcode:b.dataset.add})});
+      const d=await r.json();if(!d.ok)throw Error(d.error);toast(`Caricato in scaletta come n. ${d.item.n}: lo trovi nel Piano`);await load()}
+    catch(err){b.disabled=false;b.textContent='Carica in scaletta';toast(err.message||'Non riuscito')}})}
+let PLAN=[],CUR='';
+async function openViewer(sc,planItem,avvia){
+  CUR=sc;
+  document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+  document.querySelectorAll(`[data-sc="${CSS.escape(sc)}"]`).forEach(e=>e.classList.add('sel'));
+  const v=$('viewer');v.innerHTML='<p class="mut">Carico il video…</p>';
+  let d;try{d=await (await fetch('/api/review/item?shortcode='+encodeURIComponent(sc))).json()}catch(e){d={ok:false}}
+  if(!d.ok){v.innerHTML='<p>Reel non trovato.</p>';return}
+  const it=d.item,r=BY[sc]||{},parts=Array.isArray(it.parts)?it.parts:[];
+  v.innerHTML=`<video id="vv" controls autoplay playsinline preload="metadata" src="${esc(it.video||it.videoUrl||('/api/play?shortcode='+encodeURIComponent(sc)))}" poster="${esc(it.thumb||'')}"></video>
+   <div class="meta" style="margin-top:10px">${r.score!=null?`<span class="score" style="background:${col(r.score)}">${Math.round(r.score)}</span>`:''}
+     <div><b>${esc(it.title||sc)}</b><div class="mut">@${esc(it.creator||'')} · ${fmt(r.views)} viste${r.ratio?' · '+r.ratio+'× i follower':''}</div></div></div>
+   ${r.parts?`<div class="parts">${[['Viralità',r.parts.viralita,35],['Viste',r.parts.visualizzazioni,15],['Coinv.',r.parts.coinvolgimento,10],['Adatto',r.parts.adatto,25],['Opport.',r.parts.opportunita,15]].map(([l,x,m])=>`<div><b>${x}</b>${l} /${m}</div>`).join('')}</div>`:''}
+   ${planItem?`<p><span class="pill">Scaletta n. ${planItem.n}</span> ${esc(planItem.titolo)}</p>`:''}
+   <p><a href="${esc(it.post||it.url||'https://www.instagram.com/reel/'+sc+'/')}" target="_blank">Apri su Instagram</a> · <a href="/?reel=${esc(sc)}">Apri nello Studio</a> · <a href="/instagram-status.html#controllo" onclick="sessionStorage.setItem('openReel','${esc(sc)}')">Controlla il testo</a></p>
+   ${d.flags&&d.flags.length?'<p>'+d.flags.map(f=>`<span class="pill warn">⚠ ${esc(f)}</span>`).join(' ')+'</p>':''}
+   <div class="av" id="avbox"><h4>🎬 Come rifarlo uguale</h4><p class="mut">Controllo l'analisi…</p></div>
+   <div class="txt"><div class="txt-h">📝 Testo tradotto</div>${parts.map(p=>`<div class="seg" data-s="${+p.start||0}" data-e="${+p.end||0}"><b>${esc((p.time_str||'').split('–')[0])}</b>${esc(p.it||'')}</div>`).join('')||'<p class="mut">Nessun testo.</p>'}</div>`;
+  const vv=$('vv');
+  v.querySelectorAll('.seg').forEach(s=>s.onclick=()=>{vv.currentTime=+s.dataset.s;vv.play().catch(()=>{})});
+  vv.ontimeupdate=()=>v.querySelectorAll('.seg').forEach(s=>s.classList.toggle('now',vv.currentTime>=+s.dataset.s&&vv.currentTime<+s.dataset.e));
+  loadAV(sc,planItem,avvia);
+}
+const pct=x=>x==null?'-':Math.round(x*100)+'%';
+let AVTAB='modello';
+async function loadAV(sc,planItem,avvia,rifai){
+  const box=()=>CUR===sc?$('avbox'):null;
+  if(!box())return;
+  const post=(u,body)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json());
+  let d;
+  try{
+    if(rifai)d=await post('/api/analisi-visiva',{shortcode:sc,rifai:true});
+    if(avvia)await post('/api/modello',{shortcode:sc});  // misure + modello di Claude nello stesso lavoro
+    if(!d||d.pronta===undefined)d=await (await fetch('/api/analisi-visiva?shortcode='+encodeURIComponent(sc),{cache:'no-store'})).json();
+  }catch(e){d={ok:false,error:'Studio non raggiungibile'}}
+  const b=box();if(!b)return;
+  const mc=d.modelloCopia||{},m=d.misure||{},st=m.sottotitoli||{};
+  const L=x=>Array.isArray(x)?x.filter(Boolean):(x?[x]:[]);
+  const list=(x,ol)=>L(x).length?(ol?`<ol class="rf-steps">`:`<ul class="rf-list">`)+L(x).map(i=>`<li>${esc(i)}</li>`).join('')+(ol?'</ol>':'</ul>'):'';
+  const lab=t=>`<div class="rf-lab">${t}</div>`;
+  const wait=t=>`<div class="rf-empty"><div class="rf-spin"></div><p>${t}</p></div>`;
+  const head=btn=>`<div class="rf-head"><h4>🎬 Come rifarlo uguale</h4>${btn||''}</div>`;
+  if(d.running||(!d.pronta&&mc.running)){
+    b.innerHTML=head()+wait(`Guardo il video e preparo il modello da copiare (1-2 minuti)…`);setTimeout(()=>loadAV(sc,planItem),4000);return}
+  if(!d.pronta){
+    const err=d.error||mc.error;
+    b.innerHTML=head()+`<div class="rf-empty">${err?`<p><span class="pill warn">⚠ ${esc(err)}</span></p>`:''}
+      <p>Claude guarda il video e scrive formula, grafica, struttura e copione da riempire, insieme alle misure di sottotitoli, tagli e audio.</p>
+      <button class="add" id="avgo">🎬 Prepara come rifarlo</button></div>`;
+    $('avgo').onclick=()=>{$('avgo').disabled=true;loadAV(sc,planItem,true)};return}
+  const sec=s=>{const x=String(s||'').match(/(\d+):(\d+(?:[.,]\d+)?)/);return x?+x[1]*60+parseFloat(x[2].replace(',','.')):null};
+  const req=`Rifai uguale la reference ${sc}${planItem?` (scaletta n. ${planItem.n}: "${planItem.titolo}")`:''}. Usa mydra_prepara_reference ${sc}: l'analisi visiva (sottotitoli, tagli, zoom, audio) è già pronta in "${d.sop}"${mc.pronto?` e il modello da copiare in "${mc.file}"`:''}. Il mio girato è: `;
+  const noMod=mc.running?wait(`Claude sta guardando il video e scrive il modello (circa 1 minuto)…`)
+    :`<div class="rf-empty">${mc.error?`<p><span class="pill warn">⚠ ${esc(mc.error)}</span></p>`:''}<p>Manca ancora il modello scritto da Claude: formula, grafica, struttura e copione da riempire.</p><button class="add" id="mcgo">🧩 Copia il modello</button></div>`;
+  const pModello=!mc.pronto?noMod:`${lab('Formula')}<div class="rf-formula">${esc(mc.formula||'')}</div>${mc.tipo?`<div class="rf-tipo">${esc(mc.tipo)}</div>`:''}
+    ${L(mc.perche_funziona).length?lab('Perché funziona')+list(mc.perche_funziona):''}
+    ${(mc.struttura||[]).length?lab('Struttura · clicca per andare a quel punto')+`<div class="rf-tl">${mc.struttura.map(x=>{const t=sec(x.tempo);
+      return `<div${t!=null?` data-t="${t}"`:''}><div class="t">${esc(x.tempo||'')}</div><div class="p">${esc(x.parte||'')}</div>${x.detto?`<div>${esc(x.detto)}</div>`:''}${x.scritte?`<div class="s">✎ ${esc(x.scritte)}</div>`:''}</div>`}).join('')}</div>`:''}
+    ${L(mc.grafica).length?lab('Grafica e scritte')+list(mc.grafica):''}
+    ${mc.copione_modello?lab('Copione da riempire')+`<div class="rf-pre"><button class="add how" id="cpcop">Copia</button><pre>${esc(mc.copione_modello)}</pre></div>`:''}`;
+  const img=(k,t)=>d.immagini&&d.immagini[k]?lab(t)+`<a href="${d.immagini[k]}" target="_blank"><img src="${d.immagini[k]}" alt="${t}"></a>`:'';
+  const pMisure=`<div class="kv">
+      <b>Formato</b><span>${esc(d.tipologia)} · ${m.inquadrature??'-'} inquadrature, una ogni ${m.durataMediaInquadratura_s??'-'} s ${m.ritmo?`(${esc(m.ritmo)})`:''}</span>
+      <b>Sottotitoli</b><span>${st.y_med!=null?`a ${pct(st.y_med)} dall'alto · ${Math.round(st.parole_blocco||0)} parole per blocco · maiuscolo ${st.maiuscolo_pct??'-'}% · alti ~${st.h_px??'-'} px`:'nessun sottotitolo fisso'}</span>
+      <b>Volto</b><span>${m.voltoInCamera_pct!=null?m.voltoInCamera_pct+'% del tempo':'-'}</span>
+      <b>Primi 3 s</b><span>${esc((m.testoNeiPrimi3s||[]).slice(0,4).join(' · ')||'nessuna scritta')}</span>
+      <b>Parlato</b><span>${m.paroleAlSecondo!=null?m.paroleAlSecondo+' parole al secondo':'senza parlato'}</span></div>
+    ${mc.pronto&&L(mc.correzioni_misure).length?lab('Dove le misure sbagliano')+`<div class="rf-warn">${list(mc.correzioni_misure)}</div>`:''}
+    ${img('hook','Hook (0-3 s)')}${img('inquadrature','Un fotogramma per inquadratura')}`;
+  const tri=[['Ripresa',mc.ripresa],['Montaggio',mc.montaggio],['Audio',mc.audio]].filter(x=>x[1]);
+  const pPassi=(mc.pronto?`${L(mc.passi).length?lab('Passo per passo')+list(mc.passi,true):''}
+      ${tri.length?lab('Ripresa, montaggio e audio')+tri.map(([k,v])=>`<div class="rf-box"><b>${k}</b>${esc(v)}</div>`).join(''):''}
+      ${L(mc.attenzione).length?lab('Attenzione a')+`<div class="rf-warn">${list(mc.attenzione)}</div>`:''}`
+    :`<p class="mut" style="margin-top:14px">I passi scritti da Claude arrivano con il modello. Intanto c'è la procedura misurata qui sotto.</p>`)
+    +`<details><summary>Procedura completa misurata (SOP)</summary><pre>${esc(d.testoSOP||'')}</pre></details>`;
+  const tabs=[['modello','🧩 Modello'],['misure','📏 Misure'],['passi','✅ Passi']];
+  b.innerHTML=head(`<button class="add" id="avcopy" title="Copia la richiesta da incollare in Claude Code o Codex">📋 Copia richiesta</button>`)
+    +`<div class="rf-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-tab="${k}" class="${AVTAB===k?'on':''}">${t}</button>`).join('')}</div>`
+    +`<div data-p="modello">${pModello}</div><div data-p="misure">${pMisure}</div><div data-p="passi">${pPassi}</div>`
+    +`<div class="rf-foot">${mc.pronto?'<button id="mcredo">Rifai il modello</button>':''}<button id="avredo">Rifai le misure</button><button id="avpath" title="${esc(d.sop||'')}">Copia il percorso della cartella</button></div>`;
+  const tab=k=>{AVTAB=k;b.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===k));b.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===k))};
+  b.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));tab(AVTAB);
+  b.querySelectorAll('.rf-tl [data-t]').forEach(r=>r.onclick=()=>{const vv=$('vv');if(vv){vv.currentTime=+r.dataset.t;vv.play().catch(()=>{})}});
+  const copia=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){prompt('Copia:',t)}};
+  $('avcopy').onclick=()=>copia(req,'Copiata: incollala in Claude Code o Codex e aggiungi il percorso del girato');
+  $('avpath').onclick=()=>copia(String(d.sop||'').replace(/[\\/][^\\/]*$/,''),'Percorso della cartella copiato');
+  if($('cpcop'))$('cpcop').onclick=()=>copia(mc.copione_modello,'Copione copiato');
+  $('avredo').onclick=()=>loadAV(sc,planItem,false,true);
+  const mcStart=async rifai=>{try{await post('/api/modello',{shortcode:sc,rifai})}catch(e){}setTimeout(()=>loadAV(sc,planItem),800)};
+  if($('mcgo'))$('mcgo').onclick=()=>{$('mcgo').disabled=true;mcStart(false)};
+  if($('mcredo'))$('mcredo').onclick=()=>{if(confirm('Rifare il modello da capo? Claude riguarda il video (circa 1 minuto).'))mcStart(true)};
+  if(mc.running)setTimeout(()=>loadAV(sc,planItem),5000);
+}
+async function load(){
+  const d=await (await fetch('/api/scaletta?limit=150',{cache:'no-store'})).json();
+  BY=Object.fromEntries(d.ranking.concat(d.daRegistrare,Object.values(d.planRefs||{}),...Object.values(d.gruppi||{})).map(r=>[r.shortcode,r]));
+  const plan=d.plan.items||[];PLAN=plan;G=d.gruppi||{};IN=new Set(d.inScaletta||[]);
+  $('rules').innerHTML=(d.plan.regole||[]).map(r=>`<li>${esc(r)}</li>`).join('');
+  $('items').innerHTML=plan.map(it=>{const ref=it.reference||[];const r=BY[ref[0]]||{};
+    const day=it.data?new Date(it.data+'T12:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}):'senza data';
+    return `<div class="card plan" data-sc="${esc(ref[0])}" data-n="${it.n}"><div><img src="${esc(r.thumb||'/thumbs/'+ref[0]+'.jpg')}" onerror="this.style.visibility='hidden'"></div><div>
+      <div class="meta"><b>${it.n}. ${esc(day)} · ${esc(it.ora)}</b>
+        <select data-n="${it.n}">${STATI.map(s=>`<option ${s===it.stato?'selected':''}>${s}</option>`).join('')}</select>
+        <span class="pill">${esc(it.durata)}</span>${r.score!=null?`<span class="pill">viralità reference ${Math.round(r.score)}/100</span>`:''}</div>
+      <h3>${esc(it.titolo)}</h3><div class="big">${esc(it.testo_a_schermo)}</div>
+      <div class="hook">Gancio: "${esc(it.gancio)}"</div><div><b>Stile:</b> ${esc(it.stile)}</div>
+      <div class="mut"><b>Perché:</b> ${esc(it.perche)}</div>
+      ${it.nota?`<div><span class="pill warn">Nota</span> ${esc(it.nota)}</div>`:''}
+      <div class="meta">${howBtn(ref[0])}</div>
+      ${it.aggiunto?`<div class="meta"><span class="pill ok">Caricato da te ${esc(it.aggiunto)}</span><button class="add rm" data-rm="${it.n}">Togli dalla scaletta</button></div>`:''}
+      <details><summary>Traccia del parlato</summary><pre>${esc(it.traccia)}</pre></details>
+      <div class="mut">Reference: ${ref.map(c=>`<a href="#" data-ref="${esc(c)}">${esc(c)}</a>`).join(' · ')}</div>
+    </div></div>`}).join('');
+  $('todo').innerHTML=d.daRegistrare.map(r=>row(r,`<span class="score" style="background:${col(r.score)}">${Math.round(r.score)}</span>`)).join('')||'<tr><td class="mut">Nessun reel segnato "Da registrare".</td></tr>';
+  renderGroup();
+  $('tot').textContent=`In tutto ${d.totale} reel salvati. La classifica si ricalcola da sola con i reel nuovi.`;
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async e=>{e.stopPropagation();if(!confirm('Togliere questo video dalla scaletta?'))return;
+    await fetch('/api/scaletta/rimuovi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:+b.dataset.rm})});toast('Tolto dalla scaletta');load()});
+  document.querySelectorAll('select[data-n]').forEach(sel=>{sel.onclick=e=>e.stopPropagation();sel.onchange=async()=>{
+    await fetch('/api/scaletta/stato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:+sel.dataset.n,stato:sel.value})})}});
+  document.querySelectorAll('.plan').forEach(c=>c.onclick=e=>{if(e.target.closest('details,select,[data-rm]'))return;const a=e.target.closest('[data-ref]');
+    if(a)e.preventDefault();openViewer(a?a.dataset.ref:c.dataset.sc,plan.find(p=>p.n==c.dataset.n),!!e.target.closest('[data-how]'))});
+  bindRows();
+}
+show(['classifica','registrare'].includes(location.hash.slice(1))?location.hash.slice(1):'piano');load();
+window.addEventListener('hashchange',()=>show(['classifica','registrare'].includes(location.hash.slice(1))?location.hash.slice(1):'piano'));
+</script>
+</body>
+</html>
